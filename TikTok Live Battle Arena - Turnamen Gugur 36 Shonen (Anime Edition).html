@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TikTok Live Battle Arena - Turnamen Gugur 36 Shonen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --left-color: #f97316;
+      --right-color: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Offline / OBS Fallback Utilities */
+    .hidden { display: none !important; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #03050a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-arcade {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+
+    /* 9:16 Stage Container - TikTok Live Studio / OBS / Mobile */
+    .stage-9-16 {
+      width: 100vw;
+      max-width: 440px;
+      min-height: 100dvh;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #1e293b 0%, #090d16 74%, #030509 100%);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.95);
+    }
+
+    @media (min-width: 640px) {
+      .stage-9-16 {
+        min-height: 860px;
+        height: 95vh;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+    }
+
+    /* ========================================================================
+       4 BATTLEGROUND ENVIRONMENTS & SUPPORTER SPOTLIGHT ANIMATIONS
+       ======================================================================== */
+    @keyframes floatParticles {
+      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.35; }
+      50% { transform: translateY(-16px) translateX(8px); opacity: 0.95; }
+    }
+
+    @keyframes waterShimmer {
+      0%, 100% { transform: translateX(-6px); opacity: 0.55; }
+      50% { transform: translateX(6px); opacity: 0.9; }
+    }
+
+    @keyframes supporterRiseUp {
+      0% { opacity: 0; transform: translate(-50%, 65px) scale(0.72); }
+      16% { opacity: 1; transform: translate(-50%, 0px) scale(1.04); }
+      24% { opacity: 1; transform: translate(-50%, -6px) scale(1); }
+      82% { opacity: 1; transform: translate(-50%, -12px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(0.92); }
+    }
+
+    .bg-particle-1 { animation: floatParticles 3.2s ease-in-out infinite; }
+    .bg-particle-2 { animation: floatParticles 4.1s ease-in-out infinite 0.7s; }
+    .bg-particle-3 { animation: floatParticles 3.6s ease-in-out infinite 1.4s; }
+    .water-wave    { animation: waterShimmer 3.0s ease-in-out infinite; }
+    .supporter-spotlight-anim { animation: supporterRiseUp 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* ========================================================================
+       ARTICULATED ANIME CHIBI FIGHTER ANIMATIONS
+       ======================================================================== */
+    @keyframes blockyStance {
+      0%, 100% { transform: translateY(0px) scale(var(--stage-scale, 1)); }
+      25% { transform: translateY(-6px) rotate(-1.5deg) scale(var(--stage-scale, 1)); }
+      50% { transform: translateY(-1px) scale(var(--stage-scale, 1)); }
+      75% { transform: translateY(-7px) rotate(1.5deg) scale(var(--stage-scale, 1)); }
+    }
+
+    @keyframes armSwingFront {
+      0%, 100% { transform: rotate(-16deg) translateY(0px); }
+      50% { transform: rotate(-38deg) translateY(-4px); }
+    }
+
+    @keyframes armSwingBack {
+      0%, 100% { transform: rotate(14deg) translateY(0px); }
+      50% { transform: rotate(34deg) translateY(-3px); }
+    }
+
+    @keyframes legWalkLeft {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(14deg); }
+    }
+
+    @keyframes legWalkRight {
+      0%, 100% { transform: rotate(12deg); }
+      50% { transform: rotate(-12deg); }
+    }
+
+    @keyframes skirmishLeft {
+      0% { transform: translateX(0) scale(var(--stage-scale, 1)); }
+      40% { transform: translateX(58px) rotate(12deg) scale(var(--stage-scale, 1)); }
+      55% { transform: translateX(64px) rotate(16deg) scale(calc(var(--stage-scale, 1) * 1.06)); }
+      100% { transform: translateX(0) rotate(0deg) scale(var(--stage-scale, 1)); }
+    }
+
+    @keyframes skirmishRight {
+      0% { transform: translateX(0) scale(var(--stage-scale, 1)); }
+      40% { transform: translateX(-58px) rotate(-12deg) scale(var(--stage-scale, 1)); }
+      55% { transform: translateX(-64px) rotate(-16deg) scale(calc(var(--stage-scale, 1) * 1.06)); }
+      100% { transform: translateX(0) rotate(0deg) scale(var(--stage-scale, 1)); }
+    }
+
+    @keyframes dashPunchLeft {
+      0% { transform: translateX(0) scale(var(--stage-scale, 1)) rotate(0deg); }
+      18% { transform: translateX(-16px) translateY(-8px) scale(calc(var(--stage-scale, 1) * 0.92)) rotate(-10deg); }
+      48% { transform: translateX(104px) translateY(-4px) scale(calc(var(--stage-scale, 1) * 1.18)) rotate(16deg); filter: drop-shadow(-14px 0 14px var(--left-color)); }
+      72% { transform: translateX(82px) scale(calc(var(--stage-scale, 1) * 1.06)) rotate(6deg); }
+      100% { transform: translateX(0) scale(var(--stage-scale, 1)) rotate(0deg); }
+    }
+
+    @keyframes dashPunchRight {
+      0% { transform: translateX(0) scale(var(--stage-scale, 1)) rotate(0deg); }
+      18% { transform: translateX(16px) translateY(-8px) scale(calc(var(--stage-scale, 1) * 0.92)) rotate(10deg); }
+      48% { transform: translateX(-104px) translateY(-4px) scale(calc(var(--stage-scale, 1) * 1.18)) rotate(-16deg); filter: drop-shadow(14px 0 14px var(--right-color)); }
+      72% { transform: translateX(-82px) scale(calc(var(--stage-scale, 1) * 1.06)) rotate(-6deg); }
+      100% { transform: translateX(0) scale(var(--stage-scale, 1)) rotate(0deg); }
+    }
+
+    @keyframes aerialSlamLeft {
+      0% { transform: translate(0, 0) scale(var(--stage-scale, 1)) rotate(0deg); }
+      30% { transform: translate(48px, -62px) scale(calc(var(--stage-scale, 1) * 1.14)) rotate(180deg); }
+      55% { transform: translate(102px, 4px) scale(calc(var(--stage-scale, 1) * 1.24), calc(var(--stage-scale, 1) * 0.85)) rotate(360deg); }
+      100% { transform: translate(0, 0) scale(var(--stage-scale, 1)) rotate(360deg); }
+    }
+
+    @keyframes aerialSlamRight {
+      0% { transform: translate(0, 0) scale(var(--stage-scale, 1)) rotate(0deg); }
+      30% { transform: translate(-48px, -62px) scale(calc(var(--stage-scale, 1) * 1.14)) rotate(-180deg); }
+      55% { transform: translate(-102px, 4px) scale(calc(var(--stage-scale, 1) * 1.24), calc(var(--stage-scale, 1) * 0.85)) rotate(-360deg); }
+      100% { transform: translate(0, 0) scale(var(--stage-scale, 1)) rotate(-360deg); }
+    }
+
+    @keyframes recoilLeft {
+      0%, 100% { transform: translate(0, 0) scale(var(--stage-scale, 1)); filter: brightness(1); }
+      25% { transform: translate(-20px, -10px) scale(calc(var(--stage-scale, 1) * 0.88), calc(var(--stage-scale, 1) * 1.12)) rotate(-14deg); filter: brightness(2.3); }
+      60% { transform: translate(6px, 2px) scale(var(--stage-scale, 1)); }
+    }
+
+    @keyframes recoilRight {
+      0%, 100% { transform: translate(0, 0) scale(var(--stage-scale, 1)); filter: brightness(1); }
+      25% { transform: translate(20px, -10px) scale(calc(var(--stage-scale, 1) * 0.88), calc(var(--stage-scale, 1) * 1.12)) rotate(14deg); filter: brightness(2.3); }
+      60% { transform: translate(-6px, 2px) scale(var(--stage-scale, 1)); }
+    }
+
+    @keyframes evolveFlash {
+      0% { transform: scale(0.75); filter: brightness(3.2) drop-shadow(0 0 30px #ffffff); }
+      45% { transform: scale(1.32); filter: brightness(2.0) drop-shadow(0 0 35px #fde047); }
+      100% { transform: scale(var(--stage-scale, 1)); filter: brightness(1); }
+    }
+
+    @keyframes spinAura {
+      0% { transform: rotate(0deg) scale(0.95); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(0.95); }
+    }
+
+    @keyframes impactFlash {
+      0% { opacity: 0.92; background-color: #ffffff; }
+      35% { opacity: 0.85; background-color: #09090b; }
+      65% { opacity: 0.75; background-color: #dc2626; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 6px); }
+      40% { transform: translate(8px, -6px); }
+      60% { transform: translate(-6px, -4px); }
+      80% { transform: translate(6px, 4px); }
+    }
+
+    @keyframes floatDmg {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.65); }
+      25% { opacity: 1; transform: translate(-50%, -22px) scale(1.22); }
+      100% { opacity: 0; transform: translate(-50%, -78px) scale(0.95); }
+    }
+
+    @keyframes comicPop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-14deg); }
+      30% { opacity: 1; transform: translate(-50%, -50%) scale(1.2) rotate(8deg); }
+      75% { opacity: 1; transform: translate(-50%, -55%) scale(1.05) rotate(-4deg); }
+      100% { opacity: 0; transform: translate(-50%, -70%) scale(0.85) rotate(0deg); }
+    }
+
+    @keyframes projLeft {
+      0% { left: 26%; opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+      85% { left: 74%; opacity: 1; transform: translate(-50%, -50%) scale(1.4); }
+      100% { left: 82%; opacity: 0; transform: translate(-50%, -50%) scale(2.1); }
+    }
+
+    @keyframes projRight {
+      0% { left: 74%; opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+      85% { left: 26%; opacity: 1; transform: translate(-50%, -50%) scale(1.4); }
+      100% { left: 18%; opacity: 0; transform: translate(-50%, -50%) scale(2.1); }
+    }
+
+    .fighter-rig {
+      width: 134px;
+      height: 166px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: blockyStance 0.9s ease-in-out infinite;
+    }
+
+    .rbx-arm-front { transform-origin: 136px 104px; animation: armSwingFront 0.65s ease-in-out infinite; }
+    .rbx-arm-back  { transform-origin: 64px 104px;  animation: armSwingBack 0.65s ease-in-out infinite; }
+    .rbx-leg-left  { transform-origin: 86px 148px;  animation: legWalkLeft 0.55s ease-in-out infinite; }
+    .rbx-leg-right { transform-origin: 114px 148px; animation: legWalkRight 0.55s ease-in-out infinite; }
+
+    .anim-skirmish-left  { animation: skirmishLeft 0.44s ease-in-out !important; z-index: 30; }
+    .anim-skirmish-right { animation: skirmishRight 0.44s ease-in-out !important; z-index: 30; }
+    .anim-dash-left      { animation: dashPunchLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important; z-index: 35; }
+    .anim-dash-right     { animation: dashPunchRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important; z-index: 35; }
+    .anim-slam-left      { animation: aerialSlamLeft 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important; z-index: 38; }
+    .anim-slam-right     { animation: aerialSlamRight 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important; z-index: 38; }
+    .anim-recoil-left    { animation: recoilLeft 0.36s ease-out !important; }
+    .anim-recoil-right   { animation: recoilRight 0.36s ease-out !important; }
+    .anim-evolve         { animation: evolveFlash 0.65s cubic-bezier(0.16, 1, 0.3, 1) !important; z-index: 40; }
+
+    .aura-spin     { animation: spinAura 2.8s linear infinite; }
+    .impact-flash  { animation: impactFlash 0.36s ease-out forwards; }
+    .screen-shake  { animation: screenShake 0.40s ease-in-out; }
+    .dmg-popup     { animation: floatDmg 1.0s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .comic-spark   { animation: comicPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .proj-left     { animation: projLeft 0.32s ease-in forwards; }
+    .proj-right    { animation: projRight 0.32s ease-in forwards; }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-slate-950">
+
+  <!-- MAIN 9:16 TIKTOK LIVE TOURNAMENT STAGE -->
+  <div id="arenaStage" class="stage-9-16 flex flex-col justify-between">
+
+    <!-- FULL-BLEED 4 SWITCHABLE BATTLEGROUND ENVIRONMENTS -->
+    <div id="arenaBackgroundLayer" class="absolute inset-0 z-0 pointer-events-none overflow-hidden"></div>
+
+    <!-- Anime Impact Frame Flash Overlay -->
+    <div id="impactFlashOverlay" class="hidden absolute inset-0 z-50 pointer-events-none"></div>
+
+    <!-- Ambient Elemental Glows -->
+    <div id="leftBgGlow" class="absolute -left-16 top-1/4 w-56 h-56 rounded-full blur-3xl opacity-25 pointer-events-none transition-colors duration-500" style="background: var(--left-color);"></div>
+    <div id="rightBgGlow" class="absolute -right-16 top-1/4 w-56 h-56 rounded-full blur-3xl opacity-25 pointer-events-none transition-colors duration-500" style="background: var(--right-color);"></div>
+
+    <!-- POWER-UP SUPPORTER SPOTLIGHT (RISING GIFTER AVATAR & NAME POPUP) -->
+    <div id="supporterSpotlightOverlay" class="hidden absolute left-1/2 bottom-[36%] z-50 pointer-events-none w-[88%] max-w-[360px]">
+      <div id="supporterSpotlightCard" class="rounded-2xl p-2.5 bg-slate-950/92 backdrop-blur-md border-2 border-amber-400 shadow-[0_12px_35px_rgba(251,191,36,0.65)] flex items-center gap-3">
+        <div class="relative shrink-0">
+          <img id="spotlightAvatarImg" src="" alt="Supporter Avatar" class="w-14 h-14 rounded-full object-cover border-2 border-yellow-300 bg-slate-800 shadow-md" />
+          <span id="spotlightGiftBadge" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-slate-900 border border-amber-400 flex items-center justify-center text-xs shadow">🍩</span>
+        </div>
+        <div class="min-w-0 flex-1 text-left">
+          <div class="flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 font-arcade font-extrabold text-[8.5px] uppercase">POWER UP!</span>
+            <span id="spotlightUsername" class="font-extrabold text-xs text-white truncate">@Sultan_Donat</span>
+          </div>
+          <div id="spotlightGiftLabel" class="text-[10px] font-bold text-amber-300 truncate mt-0.5">Mengirim Doughnut / Donat</div>
+          <div id="spotlightStageCallout" class="font-arcade text-[11px] font-extrabold text-emerald-300 uppercase truncate mt-0.5">⚡ NAIK KE STAGE 2: MODE SAGE!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP HUD: COMPACT HEADER + HP BARS -->
+    <header class="relative z-20 pt-2 px-2 pb-1 bg-gradient-to-b from-slate-950/95 via-slate-950/80 to-transparent">
+      <div class="flex items-center justify-between gap-1 mb-1.5">
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="toggleSound()" id="btnSound" title="Suara Efek" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 flex items-center justify-center text-[11px] active:scale-95 cursor-pointer">
+            🔊
+          </button>
+          <button type="button" onclick="toggleSimPanel()" id="btnSimToggle" title="Buka/Tutup Panel Tes (Mode Live Bersih)" class="px-1.5 h-6 rounded-lg bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/50 text-[9.5px] font-bold whitespace-nowrap flex items-center gap-0.5 active:scale-95 shadow cursor-pointer">
+            🎮 Tes
+          </button>
+          <button type="button" onclick="openBracketModal()" title="Bagan Gugur 36 Karakter" class="px-1.5 h-6 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-300 text-[9.5px] font-extrabold whitespace-nowrap flex items-center gap-0.5 active:scale-95 cursor-pointer">
+            🏆 <span id="aliveCountHud">36</span>
+          </button>
+          <button type="button" onclick="cycleArenaBackground()" id="btnCycleBg" title="Ganti Latar Arena (1-4)" class="px-1.5 h-6 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-sky-200 text-[9.5px] font-extrabold whitespace-nowrap flex items-center gap-0.5 active:scale-95 cursor-pointer">
+            🖼️ <span id="bgIndexHud">1/4</span>
+          </button>
+        </div>
+
+        <!-- Center Round & Match Indicator -->
+        <div class="flex flex-col items-center min-w-0 flex-1 px-0.5">
+          <span id="tourneyRoundLabel" class="text-[8px] font-extrabold uppercase tracking-tight text-amber-400 truncate max-w-full leading-tight">
+            PLAY-IN (36→32)
+          </span>
+          <span id="tourneyMatchLabel" class="font-arcade text-[9.5px] font-bold text-white bg-slate-900/95 border border-slate-700/80 px-1.5 rounded-full whitespace-nowrap leading-tight">
+            LAGA 1 / 4
+          </span>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="confirmShuffleNewTournament()" title="Acak Turnamen 36 Baru" class="w-6 h-6 rounded-lg bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400/50 text-emerald-200 flex items-center justify-center text-[11px] active:scale-95 cursor-pointer">
+            🎲
+          </button>
+          <button type="button" onclick="openSetupModal()" id="wsBadge" title="Klik untuk Hubungkan TikFinity / IndoFinity" class="px-1.5 h-6 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/70 flex items-center gap-1 text-[8.5px] font-bold text-slate-400 whitespace-nowrap cursor-pointer">
+            <span id="wsDot" class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+            <span id="wsText">OFF</span>
+          </button>
+          <button type="button" onclick="openSetupModal()" title="Pengaturan" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-600/70 flex items-center justify-center text-[11px] active:scale-95 cursor-pointer">
+            ⚙️
+          </button>
+        </div>
+      </div>
+
+      <!-- DUAL HP BARS & 6-STAGE PROGRESS INDICATORS -->
+      <div class="grid grid-cols-2 gap-2 items-start">
+        <!-- Left Fighter HP -->
+        <div class="flex flex-col min-w-0">
+          <div class="flex justify-between items-end mb-0.5 px-0.5 gap-1">
+            <div class="flex flex-col min-w-0">
+              <span id="leftAnimeTag" class="text-[8px] font-bold uppercase tracking-wider text-amber-400/90 truncate">NARUTO</span>
+              <span id="leftNameHud" class="font-arcade text-xs font-bold truncate text-white">Naruto Uzumaki</span>
+            </div>
+            <span id="leftHpText" class="font-arcade text-[11px] font-bold text-slate-200 shrink-0">3000</span>
+          </div>
+          <div class="w-full h-3 bg-slate-900/95 rounded-lg p-0.5 border border-slate-700/80 overflow-hidden relative">
+            <div id="leftHpTrail" class="absolute inset-y-0.5 left-0.5 rounded-md bg-white/60 transition-all duration-500" style="width: 100%;"></div>
+            <div id="leftHpBar" class="relative h-full rounded-md transition-all duration-150" style="width: 100%; background: linear-gradient(90deg, #f97316, #fbbf24);"></div>
+          </div>
+          <div class="flex items-center justify-between mt-1 px-0.5">
+            <div id="leftStageDots" class="flex items-center gap-1"></div>
+            <span id="leftMultHud" class="font-arcade text-[10px] font-extrabold text-amber-300">1.0x DMG</span>
+          </div>
+        </div>
+
+        <!-- Right Fighter HP -->
+        <div class="flex flex-col min-w-0">
+          <div class="flex justify-between items-end mb-0.5 px-0.5 gap-1">
+            <span id="rightHpText" class="font-arcade text-[11px] font-bold text-slate-200 shrink-0">3000</span>
+            <div class="flex flex-col items-end min-w-0">
+              <span id="rightAnimeTag" class="text-[8px] font-bold uppercase tracking-wider text-rose-400/90 truncate">ONE PIECE</span>
+              <span id="rightNameHud" class="font-arcade text-xs font-bold truncate text-white text-right">Monkey D. Luffy</span>
+            </div>
+          </div>
+          <div class="w-full h-3 bg-slate-900/95 rounded-lg p-0.5 border border-slate-700/80 overflow-hidden relative flex justify-end">
+            <div id="rightHpTrail" class="absolute inset-y-0.5 right-0.5 rounded-md bg-white/60 transition-all duration-500" style="width: 100%;"></div>
+            <div id="rightHpBar" class="relative h-full rounded-md transition-all duration-150" style="width: 100%; background: linear-gradient(270deg, #ef4444, #fbbf24);"></div>
+          </div>
+          <div class="flex items-center justify-between mt-1 px-0.5">
+            <span id="rightMultHud" class="font-arcade text-[10px] font-extrabold text-rose-300">1.0x DMG</span>
+            <div id="rightStageDots" class="flex items-center gap-1"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CENTER BATTLEFIELD STAGE -->
+    <main id="battlefield" class="relative flex-1 flex flex-col justify-between items-center px-2 my-0.5 min-h-[295px]">
+      
+      <!-- Floating Projectiles & Damage Popups Layer -->
+      <div id="fxLayer" class="absolute inset-0 pointer-events-none z-40 overflow-hidden"></div>
+
+      <!-- Center VS Emblem & Active Background Name Pill -->
+      <div class="relative z-10 mt-0.5 flex flex-col items-center gap-0.5">
+        <div class="w-7 h-7 rounded-full bg-slate-950/85 border-2 border-amber-400/75 flex items-center justify-center shadow-[0_0_16px_rgba(251,191,36,0.45)]">
+          <span class="font-arcade italic font-extrabold text-[10px] bg-gradient-to-br from-amber-200 via-amber-400 to-orange-500 bg-clip-text text-transparent">VS</span>
+        </div>
+        <span id="bgNameTag" class="text-[8px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-950/75 text-slate-300 border border-white/10">
+          🌙 Lembah Akhir (Malam)
+        </span>
+      </div>
+
+      <!-- OPEN-STAGE ANIME CHIBI FIGHTERS -->
+      <div class="w-full grid grid-cols-2 gap-1 items-end relative z-20 mt-auto pb-1">
+        
+        <!-- LEFT FIGHTER -->
+        <div class="flex flex-col items-center relative">
+          <div id="leftModeBadge" class="mb-1 px-2 py-0.5 rounded-full bg-slate-950/85 backdrop-blur-xs border border-amber-400/70 text-amber-300 font-arcade font-extrabold text-[9px] tracking-wide shadow-md text-center truncate max-w-[168px]">
+            STAGE 1: MODE BASE
+          </div>
+
+          <div id="leftAvatarBox" style="--stage-scale: 0.96;" class="fighter-rig cursor-pointer" onclick="executeAttack('left', config.tapDmg, '👊 Tap Karakter', 'tap', 0, 'Tap_Arena')">
+            <div id="leftAuraRing" class="hidden absolute inset-2 rounded-full border-2 border-dashed border-amber-300/80 aura-spin pointer-events-none"></div>
+            <div id="leftChibiSvgHolder" class="w-full h-full flex items-end justify-center drop-shadow-[0_12px_10px_rgba(0,0,0,0.95)]"></div>
+          </div>
+          <div class="w-24 h-3 rounded-full bg-black/85 blur-[3px] -mt-2"></div>
+
+          <!-- Interactive Quick-Tap Gift & Keyword Strip -->
+          <div class="mt-1.5 w-full bg-slate-950/80 backdrop-blur-sm border border-white/15 rounded-xl p-1.5 shadow-lg">
+            <button type="button" onclick="executeAttack('left', config.tapDmg, '👊 Komen/Tap', 'tap', 0, 'Fans_Kiri')" class="w-full text-[9px] text-center font-arcade font-bold text-amber-300 truncate border-b border-white/10 pb-0.5 mb-1 hover:text-amber-200 active:scale-95 cursor-pointer" id="leftKeywordBadge">
+              💬 Ketik "1" / "naruto" (+10)
+            </button>
+            <div id="leftGiftLegend" class="space-y-0.5 text-[9px]"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT FIGHTER -->
+        <div class="flex flex-col items-center relative">
+          <div id="rightModeBadge" class="mb-1 px-2 py-0.5 rounded-full bg-slate-950/85 backdrop-blur-xs border border-rose-400/70 text-rose-300 font-arcade font-extrabold text-[9px] tracking-wide shadow-md text-center truncate max-w-[168px]">
+            STAGE 1: BASE LUFFY
+          </div>
+
+          <div id="rightAvatarBox" style="--stage-scale: 0.96;" class="fighter-rig cursor-pointer" onclick="executeAttack('right', config.tapDmg, '👊 Tap Karakter', 'tap', 0, 'Tap_Arena')">
+            <div id="rightAuraRing" class="hidden absolute inset-2 rounded-full border-2 border-dashed border-rose-300/80 aura-spin pointer-events-none"></div>
+            <div id="rightChibiSvgHolder" class="w-full h-full flex items-end justify-center drop-shadow-[0_12px_10px_rgba(0,0,0,0.95)]" style="transform: scaleX(-1);"></div>
+          </div>
+          <div class="w-24 h-3 rounded-full bg-black/85 blur-[3px] -mt-2"></div>
+
+          <!-- Interactive Quick-Tap Gift & Keyword Strip -->
+          <div class="mt-1.5 w-full bg-slate-950/80 backdrop-blur-sm border border-white/15 rounded-xl p-1.5 shadow-lg">
+            <button type="button" onclick="executeAttack('right', config.tapDmg, '👊 Komen/Tap', 'tap', 0, 'Fans_Kanan')" class="w-full text-[9px] text-center font-arcade font-bold text-rose-300 truncate border-b border-white/10 pb-0.5 mb-1 hover:text-rose-200 active:scale-95 cursor-pointer" id="rightKeywordBadge">
+              💬 Ketik "2" / "luffy" (+10)
+            </button>
+            <div id="rightGiftLegend" class="space-y-0.5 text-[9px]"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CLICKABLE MEGA ULTIMATE CLASH CALLOUT BAR -->
+      <button type="button" onclick="triggerUltimateClashSim()" class="relative z-20 mt-0.5 w-full bg-purple-950/85 hover:bg-purple-900/90 active:scale-[0.99] backdrop-blur-xs border border-purple-500/45 rounded-lg px-2 py-1 flex items-center justify-between text-[9.5px] shadow cursor-pointer">
+        <span class="font-bold text-purple-200 flex items-center gap-1 truncate">👑 <span id="megaGiftNamesLabel">TOPI (99) / BERUANG MISHKA (100)</span></span>
+        <span class="font-arcade font-extrabold text-amber-300 shrink-0">-<span id="megaGiftDmgLabel">1000</span> & +2 MODE!</span>
+      </button>
+    </main>
+
+    <!-- BOTTOM HUD: ACTION FEED, TOP SUPPORTERS & SIMULATION DOCK -->
+    <footer class="relative z-20 px-2.5 pb-2.5 pt-1 flex flex-col gap-1.5 bg-gradient-to-t from-slate-950 via-slate-950/95 to-transparent">
+      
+      <!-- Live Action Ticker -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-lg px-2 py-1 flex items-center justify-between gap-2 shadow">
+        <span class="text-[8.5px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-rose-600/20 text-rose-400 border border-rose-500/30 shrink-0">LIVE LOG</span>
+        <div id="liveActionFeed" class="text-[10.5px] font-medium text-slate-200 truncate flex-1 text-right">
+          Turnamen Gugur 36 Shonen dimulai! Dukung jagoanmu!
+        </div>
+      </div>
+
+      <!-- Top Supporters Side-by-Side Leaderboard -->
+      <div class="grid grid-cols-2 gap-1.5">
+        <div class="bg-slate-900/85 border border-slate-800/90 rounded-lg p-1.5 min-w-0">
+          <div class="text-[8.5px] font-bold uppercase tracking-wider text-amber-300/90 mb-0.5 truncate">🏆 Top Kubu Kiri</div>
+          <ul id="leftLeaderboard" class="space-y-0.5 text-[9.5px]">
+            <li class="text-slate-500 italic text-[9px]">Belum ada penyumbang</li>
+          </ul>
+        </div>
+        <div class="bg-slate-900/85 border border-slate-800/90 rounded-lg p-1.5 min-w-0">
+          <div class="text-[8.5px] font-bold uppercase tracking-wider text-rose-300/90 mb-0.5 truncate">🏆 Top Kubu Kanan</div>
+          <ul id="rightLeaderboard" class="space-y-0.5 text-[9.5px]">
+            <li class="text-slate-500 italic text-[9px]">Belum ada penyumbang</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SIMULATION / TEST DOCK (Klik 🎮 Tes di atas untuk sembunyikan saat Live) -->
+      <div id="simPanel" class="bg-slate-900/95 border border-indigo-500/45 rounded-xl p-2 shadow-2xl">
+        <div class="flex items-center justify-between mb-1.5 gap-1">
+          <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-indigo-300 truncate">🧪 Mode Simulasi (Tes Live)</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="triggerUltimateClashSim()" class="text-[9px] px-1.5 py-0.5 rounded bg-purple-600/40 hover:bg-purple-600/60 border border-purple-400/50 text-purple-100 font-bold active:scale-95 cursor-pointer">
+              🌌 Ultimate
+            </button>
+            <button type="button" onclick="toggleAutoDemo()" id="btnAutoDemo" class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-600/35 hover:bg-emerald-600/55 border border-emerald-400/50 text-emerald-200 font-bold active:scale-95 cursor-pointer">
+              ▶ Auto
+            </button>
+            <button type="button" onclick="instantKoSim()" class="text-[9px] px-1.5 py-0.5 rounded bg-rose-600/35 hover:bg-rose-600/55 border border-rose-400/50 text-rose-200 font-bold active:scale-95 cursor-pointer">
+              💀 K.O.
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5" id="simButtonsGrid"></div>
+      </div>
+    </footer>
+
+    <!-- MATCHUP ROULETTE / RANDOMIZER OVERLAY -->
+    <div id="rouletteOverlay" class="hidden absolute inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-center p-4 text-center">
+      <div class="text-xs font-extrabold uppercase tracking-widest text-amber-400 mb-0.5">🎲 UNDIAN PETARUNG TERSISA</div>
+      <div id="rouletteRoundSubtitle" class="font-arcade text-sm font-bold text-slate-300 mb-3">BABAK PLAY-IN • LAGA 1 / 4</div>
+
+      <div class="w-full grid grid-cols-11 items-center gap-1 my-1">
+        <div class="col-span-5 bg-slate-900 border-2 border-amber-500/70 rounded-2xl p-2 flex flex-col items-center shadow-lg">
+          <div id="rouletteLeftAvatar" class="w-24 h-28 flex items-center justify-center"></div>
+          <div id="rouletteLeftAnime" class="text-[8.5px] font-bold uppercase text-amber-400 mt-1 truncate max-w-full">NARUTO</div>
+          <div id="rouletteLeftName" class="font-arcade text-xs font-extrabold text-white truncate max-w-full">Naruto Uzumaki</div>
+        </div>
+
+        <div class="col-span-1 flex items-center justify-center">
+          <span class="font-arcade italic font-extrabold text-base text-amber-400">VS</span>
+        </div>
+
+        <div class="col-span-5 bg-slate-900 border-2 border-rose-500/70 rounded-2xl p-2 flex flex-col items-center shadow-lg">
+          <div id="rouletteRightAvatar" class="w-24 h-28 flex items-center justify-center" style="transform: scaleX(-1);"></div>
+          <div id="rouletteRightAnime" class="text-[8.5px] font-bold uppercase text-rose-400 mt-1 truncate max-w-full">ONE PIECE</div>
+          <div id="rouletteRightName" class="font-arcade text-xs font-extrabold text-white truncate max-w-full">Monkey D. Luffy</div>
+        </div>
+      </div>
+
+      <div id="rouletteStatusText" class="mt-3 text-xs font-bold text-emerald-300 animate-pulse">Mengacak lawan berikutnya...</div>
+    </div>
+
+    <!-- VICTORY & PERMANENT ELIMINATION OVERLAY -->
+    <div id="victoryOverlay" class="hidden absolute inset-0 z-50 bg-slate-950/94 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center">
+      <div id="victoryTrophyEmoji" class="text-5xl mb-1.5 animate-bounce">🏆</div>
+      <div id="victoryHeadline" class="text-[11px] font-extrabold uppercase tracking-widest text-amber-400 mb-0.5">PEMENANG MELAJU KE BABAK BERIKUTNYA!</div>
+      <h2 id="winnerNameText" class="font-arcade text-2xl font-extrabold text-white uppercase drop-shadow-lg mb-0.5">NARUTO UZUMAKI</h2>
+      <div id="winnerAnimeOrigin" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">NARUTO</div>
+      <div id="winnerFinalStageText" class="text-xs font-bold text-amber-300 mb-2">Mencapai Stage 6: Mode Baryon!</div>
+
+      <div id="eliminatedLoserBadge" class="mb-2.5 px-3 py-1 rounded-full bg-rose-950/90 border border-rose-500/60 text-rose-300 text-[10px] font-extrabold tracking-wide">
+        ❌ MONKEY D. LUFFY GUGUR & TERSINGKIR!
+      </div>
+      
+      <div class="bg-slate-900/90 border border-amber-500/40 rounded-xl px-3 py-1.5 mb-2.5 w-full max-w-xs">
+        <div class="text-[9.5px] text-slate-400 uppercase font-bold">MVP Top Supporter Laga Ini</div>
+        <div id="winnerMvpName" class="text-xs font-extrabold text-amber-300 mt-0.5">@Sultan_Mawar</div>
+      </div>
+
+      <div class="bg-slate-900/80 border border-slate-700/80 rounded-xl px-3 py-1.5 mb-2.5 w-full max-w-xs text-[11px]">
+        <div class="text-[9px] uppercase font-bold text-slate-400 mb-0.5">Laga Selanjutnya di Bagan:</div>
+        <div id="nextMatchPreviewText" class="font-arcade font-bold text-emerald-300 truncate">Son Goku VS Satoru Gojo</div>
+      </div>
+
+      <div id="autoNextLine" class="text-xs text-slate-300 mb-3">
+        Laga berikutnya otomatis dalam <span id="nextRoundCountdown" class="font-arcade font-bold text-amber-400 text-base">6</span> detik...
+      </div>
+
+      <div class="flex gap-2 w-full max-w-xs">
+        <button type="button" onclick="openBracketModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-xs uppercase tracking-wider cursor-pointer">
+          🏆 Lihat Bagan
+        </button>
+        <button type="button" id="btnAdvanceTournament" onclick="advanceTournamentMatch()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow-lg cursor-pointer">
+          ▶ Laga Berikutnya
+        </button>
+      </div>
+    </div>
+
+    <!-- 36-CHARACTER SINGLE-ELIMINATION BRACKET MODAL -->
+    <div id="bracketModal" class="hidden absolute inset-0 z-50 bg-slate-950/96 backdrop-blur-md flex flex-col">
+      <div class="px-3.5 py-2.5 border-b border-slate-800 flex items-center justify-between bg-slate-900">
+        <div>
+          <h3 class="font-arcade text-sm font-bold text-amber-400 flex items-center gap-1.5">
+            🏆 Bagan Gugur 36 Shonen
+          </h3>
+          <p id="bracketSummarySubtitle" class="text-[10.5px] text-slate-400">Yang kalah gugur permanen hingga Grand Final selesai</p>
+        </div>
+        <button type="button" onclick="closeBracketModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm cursor-pointer">✕</button>
+      </div>
+
+      <div class="px-3 py-2 bg-slate-900/70 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex gap-1 overflow-x-auto pb-0.5 text-[10px] font-bold" id="bracketRoundTabs"></div>
+        <button type="button" onclick="confirmShuffleNewTournament(true)" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] shrink-0 shadow cursor-pointer">
+          🎲 Turnamen Baru
+        </button>
+      </div>
+
+      <div class="px-3 py-1.5 bg-rose-950/40 border-b border-rose-900/40 text-[10px] text-rose-300 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+        <span class="font-extrabold text-rose-400 shrink-0">💀 GUGUR (<span id="elimCountLabel">0</span>):</span>
+        <span id="elimNamesList" class="text-rose-200/80 italic">Belum ada yang gugur</span>
+      </div>
+
+      <div id="bracketMatchesContainer" class="flex-1 overflow-y-auto p-3 space-y-2 text-xs"></div>
+
+      <div class="p-2.5 border-t border-slate-800 bg-slate-900 flex items-center justify-between text-[10px] text-slate-400">
+        <span>Tersisa: <b id="aliveFooterCount" class="text-emerald-400">36</b> / 36 Petarung</span>
+        <label class="flex items-center gap-1.5 cursor-pointer text-slate-200 font-semibold">
+          <input type="checkbox" id="chkAutoAdvance" checked class="accent-amber-500" />
+          Auto-Lanjut Laga (6dtk)
+        </label>
+      </div>
+    </div>
+
+    <!-- CUSTOM CONFIRM RESET TOURNAMENT MODAL -->
+    <div id="confirmResetModal" class="hidden absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-5">
+      <div class="bg-slate-900 border border-amber-500/50 rounded-2xl p-4 max-w-xs w-full text-center shadow-2xl">
+        <div class="text-3xl mb-2">🎲</div>
+        <h4 class="font-arcade text-base font-bold text-white mb-1">Acak Turnamen 36 Baru?</h4>
+        <p class="text-xs text-slate-300 mb-4">Turnamen saat ini belum mencapai Grand Final. Mengacak ulang akan mereset seluruh bagan dan daftar gugur.</p>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeConfirmResetModal()" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer">Batal</button>
+          <button type="button" onclick="executeConfirmedNewTournament()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs cursor-pointer">Ya, Acak Baru</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS & TIKTOK LIVE CONNECTION MODAL -->
+    <div id="setupModal" class="hidden absolute inset-0 z-50 bg-slate-950/96 backdrop-blur-md flex flex-col">
+      <div class="px-3.5 py-2.5 border-b border-slate-800 flex items-center justify-between bg-slate-900">
+        <div>
+          <h3 class="font-arcade text-sm font-bold text-white flex items-center gap-1.5">
+            ⚙️ Pengaturan Live TikTok & Gift
+          </h3>
+          <p class="text-[10.5px] text-slate-400">Hubungkan TikFinity / IndoFinity, ganti karakter, atau atur damage gift</p>
+        </div>
+        <button type="button" onclick="closeSetupModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
+        
+        <!-- TikFinity / IndoFinity WebSocket (Placed at Top for Instant Live Setup) -->
+        <div class="bg-slate-900 border border-emerald-500/40 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block font-bold text-emerald-400 uppercase text-[10px] tracking-wider">🔌 Koneksi TikTok Live (TikFinity / IndoFinity)</label>
+            <label class="flex items-center gap-1 text-[10px] text-slate-300 font-semibold cursor-pointer">
+              <input type="checkbox" id="chkAutoReconnectWs" checked class="accent-emerald-400" />
+              Auto-Reconnect
+            </label>
+          </div>
+          <div class="flex gap-2">
+            <input id="wsUrlInput" type="text" value="ws://10.21.222.16:21213/" class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono" />
+            <button type="button" onclick="toggleWebSocket()" id="btnWsConnect" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold text-white shrink-0 cursor-pointer">
+              Hubungkan
+            </button>
+          </div>
+          <p class="text-[10px] text-slate-400">Buka aplikasi <b>TikFinity</b> atau <b>IndoFinity</b> di PC → aktifkan WebSocket Server (default <code class="text-emerald-300">ws://10.21.222.16:21213/</code>) → klik <b>Hubungkan</b>.</p>
+        </div>
+
+        <!-- 4 Battleground Selector & Auto-Rotate -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block font-bold text-sky-400 uppercase text-[10px] tracking-wider">🖼️ Pilih Latar Arena Pertarungan (4 Latar)</label>
+            <label class="flex items-center gap-1 text-[10px] text-slate-300 font-semibold cursor-pointer">
+              <input type="checkbox" id="chkAutoRotateBg" checked class="accent-sky-400" />
+              Auto-Ganti tiap Laga
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5" id="bgSelectorGrid"></div>
+        </div>
+
+        <!-- Manual Fighter Swap from 36 Roster -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-2">
+          <label class="block font-bold text-amber-400 uppercase text-[10px] tracking-wider">🥊 Ganti Petarung Laga Ini (36 Karakter Anime)</label>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <span class="text-[10px] text-slate-400 block mb-1">Kubu Kiri</span>
+              <select id="selectManualLeftFighter" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white text-xs"></select>
+            </div>
+            <div>
+              <span class="text-[10px] text-slate-400 block mb-1">Kubu Kanan</span>
+              <select id="selectManualRightFighter" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white text-xs"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- General HP & Damage Rules -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-2">
+          <label class="block font-bold text-sky-400 uppercase text-[10px] tracking-wider">⚔️ Aturan HP & Damage Dasar</label>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <span class="text-[10px] text-slate-400 block mb-1">Max HP</span>
+              <input id="cfgMaxHp" type="number" min="200" step="100" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white" />
+            </div>
+            <div>
+              <span class="text-[10px] text-slate-400 block mb-1">💬 Tap/Komen</span>
+              <input id="cfgTapDmg" type="number" min="1" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white" />
+            </div>
+            <div>
+              <span class="text-[10px] text-purple-300 block mb-1">👑 Ultimate DMG</span>
+              <input id="cfgMegaDmg" type="number" min="50" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white" />
+            </div>
+          </div>
+          <div>
+            <span class="text-[10px] text-purple-300 block mb-1">👑 Gift Besar / Ultimate 99–100+ Koin (+2 Mode & Efek Suara Ledakan)</span>
+            <input id="cfgMegaGifts" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
+          </div>
+        </div>
+
+        <!-- Gift Mapping Left & Right -->
+        <div class="grid grid-cols-1 gap-2.5">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-1.5">
+            <span class="font-bold text-orange-400 uppercase text-[10px] tracking-wider block">🎁 Gift Kubu Kiri (Seimbang Koin)</span>
+            <div class="grid grid-cols-12 gap-1.5 items-center">
+              <span class="col-span-3 text-[10px] text-slate-400">1 Koin</span>
+              <input id="cfgLeftGift1Name" type="text" class="col-span-5 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white" />
+              <input id="cfgLeftGift1Dmg" type="number" class="col-span-4 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-amber-300 font-bold" />
+            </div>
+            <div class="grid grid-cols-12 gap-1.5 items-center">
+              <span class="col-span-3 text-[10px] text-slate-400">5 Koin</span>
+              <input id="cfgLeftGift2Name" type="text" class="col-span-5 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white" />
+              <input id="cfgLeftGift2Dmg" type="number" class="col-span-4 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-amber-300 font-bold" />
+            </div>
+            <div class="grid grid-cols-12 gap-1.5 items-center">
+              <span class="col-span-3 text-[10px] text-amber-400 font-bold">30 Koin +1</span>
+              <input id="cfgLeftGift3Name" type="text" class="col-span-5 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white" />
+              <input id="cfgLeftGift3Dmg" type="number" class="col-span-4 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-amber-300 font-bold" />
+            </div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-1.5">
+            <span class="font-bold text-rose-400 uppercase text-[10px] tracking-wider block">🎁 Gift Kubu Kanan (Seimbang Koin)</span>
+            <div class="grid grid-cols-12 gap-1.5 items-center">
+              <span class="col-span-3 text-[10px] text-slate-400">1 Koin</span>
+              <input id="cfgRightGift1Name" type="text" class="col-span-5 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white" />
+              <input id="cfgRightGift1Dmg" type="number" class="col-span-4 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-rose-300 font-bold" />
+            </div>
+            <div class="grid grid-cols-12 gap-1.5 items-center">
+              <span class="col-span-3 text-[10px] text-slate-400">5 Koin</span>
+              <input id="cfgRightGift2Name" type="text" class="col-span-5 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white" />
+              <input id="cfgRightGift2Dmg" type="number" class="col-span-4 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-rose-300 font-bold" />
+            </div>
+            <div class="grid grid-cols-12 gap-1.5 items-center">
+              <span class="col-span-3 text-[10px] text-amber-400 font-bold">30 Koin +1</span>
+              <input id="cfgRightGift3Name" type="text" class="col-span-5 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white" />
+              <input id="cfgRightGift3Dmg" type="number" class="col-span-4 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-rose-300 font-bold" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Audio Upload for Power-Up & Ultimate -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block font-bold text-amber-300 uppercase text-[10px] tracking-wider">🔊 Efek Suara Power-Up & Ultimate</label>
+            <div class="flex gap-1">
+              <button type="button" onclick="playSfx('evolve')" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[9.5px] font-bold cursor-pointer">▶ Tes Power Up</button>
+              <button type="button" onclick="playSfx('mega')" class="px-2 py-0.5 rounded bg-purple-500/20 border border-purple-400/50 text-purple-200 text-[9.5px] font-bold cursor-pointer">▶ Tes Ultimate</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <span class="text-[10px] text-amber-300 block mb-1">Suara Power Up (30 Koin)</span>
+              <input id="filePowerUpSfx" type="file" accept="audio/*" onchange="handleCustomAudioUpload(event, 'evolve')" class="w-full text-[9.5px] text-slate-300 file:mr-1.5 file:py-1 file:px-2 file:rounded file:border-0 file:bg-amber-600 file:text-white file:font-bold" />
+              <span id="statusPowerUpSfx" class="text-[9px] text-emerald-400 block mt-0.5">Bawaan: Anime Aura Sweep</span>
+            </div>
+            <div>
+              <span class="text-[10px] text-purple-300 block mb-1">Suara Ultimate (99+ Koin)</span>
+              <input id="fileUltimateSfx" type="file" accept="audio/*" onchange="handleCustomAudioUpload(event, 'mega')" class="w-full text-[9.5px] text-slate-300 file:mr-1.5 file:py-1 file:px-2 file:rounded file:border-0 file:bg-purple-600 file:text-white file:font-bold" />
+              <span id="statusUltimateSfx" class="text-[9px] text-emerald-400 block mt-0.5">Bawaan: Sub-Bass Clash</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="p-3 border-t border-slate-800 bg-slate-900 flex gap-2">
+        <button type="button" onclick="confirmShuffleNewTournament(true)" class="px-3 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs cursor-pointer">
+          🎲 Acak 36 Baru
+        </button>
+        <button type="button" onclick="applySetupChanges()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow-lg cursor-pointer">
+          ✅ Terapkan & Lanjut
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ==========================================================================
+       0. 4 SWITCHABLE FULL-BLEED ANIME BATTLEGROUND ENVIRONMENTS
+       ========================================================================== */
+    const ARENA_BACKGROUNDS = [
+      {
+        id: 0,
+        shortName: "Lembah Akhir",
+        badgeLabel: "🌙 Lembah Akhir (Malam)",
+        skyGradient: "radial-gradient(circle at 50% 22%, #1e1b4b 0%, #0f172a 55%, #020617 100%)",
+        svg: `
+          <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <circle cx="200" cy="175" r="56" fill="#fef9c3" opacity="0.16"/>
+            <circle cx="200" cy="175" r="42" fill="#fef08a" opacity="0.9"/>
+            <polygon points="0,470 0,210 75,235 110,470" fill="#090d16"/>
+            <polygon points="400,470 400,210 325,235 290,470" fill="#090d16"/>
+            <rect x="68" y="255" width="18" height="215" fill="#38bdf8" opacity="0.28"/>
+            <rect x="314" y="255" width="18" height="215" fill="#38bdf8" opacity="0.28"/>
+            <rect x="0" y="455" width="400" height="35" fill="#0c4a6e" opacity="0.65"/>
+            <line x1="40" y1="470" x2="160" y2="470" stroke="#7dd3fc" stroke-width="2" class="water-wave"/>
+            <line x1="240" y1="478" x2="360" y2="478" stroke="#7dd3fc" stroke-width="2" class="water-wave"/>
+            <polygon points="0,485 400,485 400,800 0,800" fill="#0f172a"/>
+            <polygon points="0,485 400,485 400,520 0,520" fill="#1e293b"/>
+            <line x1="0" y1="485" x2="400" y2="485" stroke="#38bdf8" stroke-width="2" opacity="0.45"/>
+            <circle cx="85" cy="360" r="3" fill="#fde047" class="bg-particle-1"/>
+            <circle cx="310" cy="340" r="2.5" fill="#fde047" class="bg-particle-2"/>
+            <circle cx="195" cy="390" r="3" fill="#a3e635" class="bg-particle-3"/>
+          </svg>
+        `
+      },
+      {
+        id: 1,
+        shortName: "Lautan Senja",
+        badgeLabel: "🌅 Lautan Senja (Marineford)",
+        skyGradient: "linear-gradient(180deg, #451a03 0%, #9a3412 32%, #ea580c 54%, #0f172a 100%)",
+        svg: `
+          <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <circle cx="200" cy="335" r="78" fill="#fed7aa" opacity="0.22"/>
+            <circle cx="200" cy="335" r="52" fill="#fde047" opacity="0.88"/>
+            <polygon points="35,388 95,388 85,402 45,402" fill="#1c1917" opacity="0.85"/>
+            <polygon points="58,362 64,362 64,388 58,388" fill="#1c1917" opacity="0.85"/>
+            <polygon points="305,386 365,386 355,400 315,400" fill="#1c1917" opacity="0.85"/>
+            <polygon points="332,360 338,360 338,386 332,386" fill="#1c1917" opacity="0.85"/>
+            <rect x="0" y="400" width="400" height="88" fill="#1e3a8a" opacity="0.85"/>
+            <line x1="25" y1="422" x2="155" y2="422" stroke="#fdba74" stroke-width="2.5" class="water-wave"/>
+            <line x1="230" y1="440" x2="375" y2="440" stroke="#fdba74" stroke-width="2.5" class="water-wave"/>
+            <rect x="0" y="485" width="400" height="315" fill="#1e293b"/>
+            <rect x="0" y="485" width="400" height="24" fill="#475569"/>
+            <line x1="0" y1="485" x2="400" y2="485" stroke="#fb923c" stroke-width="2.5" opacity="0.7"/>
+            <circle cx="110" cy="455" r="2.5" fill="#fed7aa" class="bg-particle-1"/>
+            <circle cx="290" cy="445" r="3" fill="#fed7aa" class="bg-particle-2"/>
+          </svg>
+        `
+      },
+      {
+        id: 2,
+        shortName: "Planet Namek",
+        badgeLabel: "🟢 Planet Namek (Turnamen)",
+        skyGradient: "linear-gradient(180deg, #064e3b 0%, #0d9488 46%, #065f46 65%, #022c22 100%)",
+        svg: `
+          <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <circle cx="95" cy="155" r="22" fill="#fef08a" opacity="0.85"/>
+            <circle cx="315" cy="140" r="16" fill="#fde047" opacity="0.75"/>
+            <polygon points="35,285 95,285 78,325 50,320" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+            <ellipse cx="65" cy="285" rx="32" ry="7" fill="#10b981"/>
+            <polygon points="305,265 370,265 352,310 322,305" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+            <ellipse cx="337" cy="265" rx="34" ry="7" fill="#10b981"/>
+            <rect x="0" y="425" width="400" height="62" fill="#047857" opacity="0.85"/>
+            <rect x="0" y="485" width="400" height="315" fill="#1c1917"/>
+            <rect x="0" y="485" width="400" height="28" fill="#44403c"/>
+            <line x1="0" y1="485" x2="400" y2="485" stroke="#34d399" stroke-width="2.5" opacity="0.75"/>
+            <line x1="100" y1="485" x2="70" y2="565" stroke="#78716c" stroke-width="2" opacity="0.5"/>
+            <line x1="300" y1="485" x2="330" y2="565" stroke="#78716c" stroke-width="2" opacity="0.5"/>
+            <circle cx="140" cy="360" r="3" fill="#fde047" class="bg-particle-1"/>
+            <circle cx="265" cy="335" r="3.5" fill="#6ee7b7" class="bg-particle-2"/>
+          </svg>
+        `
+      },
+      {
+        id: 3,
+        shortName: "Domain Merah",
+        badgeLabel: "⛩️ Domain Merah (Kuil Shibuya)",
+        skyGradient: "radial-gradient(circle at 50% 35%, #7f1d1d 0%, #450a0a 52%, #09090b 100%)",
+        svg: `
+          <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <circle cx="200" cy="215" r="68" fill="#ef4444" opacity="0.22"/>
+            <circle cx="200" cy="215" r="46" fill="#dc2626" opacity="0.82"/>
+            <rect x="112" y="295" width="16" height="195" fill="#09090b"/>
+            <rect x="272" y="295" width="16" height="195" fill="#09090b"/>
+            <path d="M 78 288 Q 200 306 322 288 L 330 304 Q 200 320 70 304 Z" fill="#991b1b" stroke="#09090b" stroke-width="3"/>
+            <rect x="94" y="330" width="212" height="13" fill="#7f1d1d" stroke="#09090b" stroke-width="2.5"/>
+            <rect x="0" y="485" width="400" height="315" fill="#09090b"/>
+            <rect x="0" y="485" width="400" height="22" fill="#27272a"/>
+            <line x1="0" y1="485" x2="400" y2="485" stroke="#ef4444" stroke-width="2.5" opacity="0.85"/>
+            <circle cx="95" cy="410" r="3" fill="#f87171" class="bg-particle-1"/>
+            <circle cx="200" cy="380" r="3.5" fill="#fbbf24" class="bg-particle-2"/>
+            <circle cx="305" cy="425" r="3" fill="#ef4444" class="bg-particle-3"/>
+          </svg>
+        `
+      }
+    ];
+
+    let activeBgIndex = 0;
+
+    function applyArenaBackground(idx) {
+      activeBgIndex = ((idx % ARENA_BACKGROUNDS.length) + ARENA_BACKGROUNDS.length) % ARENA_BACKGROUNDS.length;
+      const bg = ARENA_BACKGROUNDS[activeBgIndex];
+      const stageEl = document.getElementById('arenaStage');
+      const bgLayer = document.getElementById('arenaBackgroundLayer');
+      if (stageEl) stageEl.style.background = bg.skyGradient;
+      if (bgLayer) bgLayer.innerHTML = bg.svg;
+
+      const idxHud = document.getElementById('bgIndexHud');
+      const nameTag = document.getElementById('bgNameTag');
+      if (idxHud) idxHud.textContent = `${activeBgIndex + 1}/4`;
+      if (nameTag) nameTag.textContent = bg.badgeLabel;
+    }
+
+    function cycleArenaBackground() {
+      applyArenaBackground(activeBgIndex + 1);
+      playSfx('tap');
+    }
+
+    /* ==========================================================================
+       1. DATABASE 36 KARAKTER ANIME SHONEN PERTEMPURAN (MASING-MASING 6 MODE)
+       ========================================================================== */
+    const SHONEN_36_ROSTER = [
+      { id: 1, name: "Naruto Uzumaki", anime: "Naruto", keywords: ["naruto", "uzumaki"], hairStyle: "naruto", headAcc: "headband", weapon: "rasengan", hairColor: "#facc15", outfitColor: "#f97316", pantsColor: "#ea580c", skinColor: "#fed7aa", auraColor: "#ff6b00", proj: "🌀",
+        stages: ["Mode Base", "Mode Sage", "Mode Ekor 4", "Mode Ekor 9", "Sage + Ekor 9", "Mode Baryon"] },
+      { id: 2, name: "Monkey D. Luffy", anime: "One Piece", keywords: ["luffy", "monkey"], hairStyle: "luffy", headAcc: "strawhat", weapon: "fist", hairColor: "#0f172a", outfitColor: "#dc2626", pantsColor: "#1d4ed8", skinColor: "#fed7aa", auraColor: "#e63946", proj: "👊",
+        stages: ["Base Luffy", "Gear 2", "Boundman", "Snakeman", "Gear 5", "Black Monkey"] },
+      { id: 3, name: "Son Goku", anime: "Dragon Ball", keywords: ["goku", "kakarot"], hairStyle: "goku", headAcc: "none", weapon: "orb", hairColor: "#0f172a", outfitColor: "#ea580c", pantsColor: "#ea580c", skinColor: "#fed7aa", auraColor: "#38bdf8", proj: "🔵",
+        stages: ["Mode Base", "Kaioken x20", "Super Saiyan", "SSJ God", "SSJ Blue", "Ultra Instinct"] },
+      { id: 4, name: "Vegeta", anime: "Dragon Ball", keywords: ["vegeta", "bezita"], hairStyle: "vegeta", headAcc: "scouter", weapon: "orb", hairColor: "#0f172a", outfitColor: "#1d4ed8", pantsColor: "#1e3a8a", skinColor: "#fed7aa", auraColor: "#a855f7", proj: "🟣",
+        stages: ["Mode Base", "Super Saiyan", "Majin Vegeta", "SSJ God", "SSJ Blue Evolution", "Ultra Ego"] },
+      { id: 5, name: "Ichigo Kurosaki", anime: "Bleach", keywords: ["ichigo", "kurosaki"], hairStyle: "ichigo", headAcc: "none", weapon: "zangetsu", hairColor: "#f97316", outfitColor: "#09090b", pantsColor: "#09090b", skinColor: "#ffedd5", auraColor: "#ef4444", proj: "🌙",
+        stages: ["Shikai", "Bankai", "Hollow Mask", "Vasto Lorde", "Dangai Form", "True Bankai"] },
+      { id: 6, name: "Satoru Gojo", anime: "Jujutsu Kaisen", keywords: ["gojo", "satoru"], hairStyle: "gojo", headAcc: "blindfold", weapon: "orb", hairColor: "#f8fafc", outfitColor: "#1e1b4b", pantsColor: "#0f172a", skinColor: "#ffedd5", auraColor: "#38bdf8", proj: "🟣",
+        stages: ["Mode Base", "Cursed Blue", "Reversal Red", "Hollow Purple", "Infinite Void", "Honored One"] },
+      { id: 7, name: "Ryomen Sukuna", anime: "Jujutsu Kaisen", keywords: ["sukuna", "ryomen"], hairStyle: "sukuna", headAcc: "marks", weapon: "flame", hairColor: "#f472b6", outfitColor: "#f8fafc", pantsColor: "#18181b", skinColor: "#fed7aa", auraColor: "#dc2626", proj: "💥",
+        stages: ["3 Jari", "15 Jari", "Malevolent Shrine", "Meguna", "Heian Form", "King of Curses"] },
+      { id: 8, name: "Sasuke Uchiha", anime: "Naruto", keywords: ["sasuke", "uchiha"], hairStyle: "sasuke", headAcc: "sharingan", weapon: "katana", hairColor: "#0f172a", outfitColor: "#312e81", pantsColor: "#1e1b4b", skinColor: "#ffedd5", auraColor: "#8b5cf6", proj: "⚡",
+        stages: ["Mode Base", "Sharingan", "Curse Mark 2", "Mangekyou", "Rinnegan", "Indra Susanoo"] },
+      { id: 9, name: "Roronoa Zoro", anime: "One Piece", keywords: ["zoro", "roronoa"], hairStyle: "zoro", headAcc: "bandana", weapon: "santoryu", hairColor: "#16a34a", outfitColor: "#14532d", pantsColor: "#052e16", skinColor: "#fed7aa", auraColor: "#22c55e", proj: "⚔️",
+        stages: ["Santoryu", "Kyutoryu Asura", "Dressrosa Haki", "Enma Unleashed", "King of Hell", "Ryuma Spirit"] },
+      { id: 10, name: "Tanjiro Kamado", anime: "Demon Slayer", keywords: ["tanjiro", "kamado"], hairStyle: "tanjiro", headAcc: "scar", weapon: "katana", hairColor: "#7f1d1d", outfitColor: "#059669", pantsColor: "#18181b", skinColor: "#fed7aa", auraColor: "#f97316", proj: "🔥",
+        stages: ["Water Breathing", "Hinokami Kagura", "Demon Slayer Mark", "Crimson Blade", "Selfless State", "Sun King"] },
+      { id: 11, name: "Izuku Midoriya", anime: "My Hero Academia", keywords: ["deku", "izuku", "midoriya"], hairStyle: "deku", headAcc: "hood", weapon: "fist", hairColor: "#15803d", outfitColor: "#047857", pantsColor: "#064e3b", skinColor: "#fed7aa", auraColor: "#10b981", proj: "💚",
+        stages: ["Mode Base", "Full Cowling", "Shoot Style", "Blackwhip", "Fa Jin", "Gearshift 120%"] },
+      { id: 12, name: "Katsuki Bakugo", anime: "My Hero Academia", keywords: ["bakugo", "katsuki"], hairStyle: "bakugo", headAcc: "mask", weapon: "gauntlet", hairColor: "#fef08a", outfitColor: "#18181b", pantsColor: "#09090b", skinColor: "#fed7aa", auraColor: "#f59e0b", proj: "💥",
+        stages: ["Mode Base", "Grenadier", "AP Shot", "Cluster", "Howitzer Impact", "Awakened Explosion"] },
+      { id: 13, name: "Gon Freecss", anime: "Hunter x Hunter", keywords: ["gon", "freecss"], hairStyle: "gon", headAcc: "none", weapon: "fist", hairColor: "#064e3b", outfitColor: "#16a34a", pantsColor: "#14532d", skinColor: "#fed7aa", auraColor: "#facc15", proj: "✊",
+        stages: ["Mode Base", "Jajanken Rock", "Nen Ren", "Anger Surge", "Gon-san", "Adult Chimera"] },
+      { id: 14, name: "Killua Zoldyck", anime: "Hunter x Hunter", keywords: ["killua", "zoldyck"], hairStyle: "killua", headAcc: "none", weapon: "orb", hairColor: "#f1f5f9", outfitColor: "#1e3a8a", pantsColor: "#1e1b4b", skinColor: "#ffedd5", auraColor: "#38bdf8", proj: "⚡",
+        stages: ["Mode Base", "Assassin Mode", "Lightning Palm", "Thunderbolt", "Whirlwind", "Godspeed"] },
+      { id: 15, name: "Asta", anime: "Black Clover", keywords: ["asta"], hairStyle: "asta", headAcc: "blackbull", weapon: "greatsword", hairColor: "#cbd5e1", outfitColor: "#09090b", pantsColor: "#18181b", skinColor: "#fed7aa", auraColor: "#dc2626", proj: "🗡️",
+        stages: ["Mode Base", "Demon Slayer", "Black Asta", "Black Divider", "Devil Union", "True Devil Union"] },
+      { id: 16, name: "Yuno", anime: "Black Clover", keywords: ["yuno"], hairStyle: "yuno", headAcc: "crown", weapon: "orb", hairColor: "#0f172a", outfitColor: "#065f46", pantsColor: "#09090b", skinColor: "#ffedd5", auraColor: "#34d399", proj: "🌪️",
+        stages: ["Wind Spirit", "Spirit Dive", "Spirit of Boreas", "Saint Stage", "Star Magic", "Neverland"] },
+      { id: 17, name: "Natsu Dragneel", anime: "Fairy Tail", keywords: ["natsu", "dragneel"], hairStyle: "natsu", headAcc: "scarf", weapon: "flame", hairColor: "#f472b6", outfitColor: "#18181b", pantsColor: "#f8fafc", skinColor: "#fed7aa", auraColor: "#f97316", proj: "🔥",
+        stages: ["Fire Dragon", "Lightning Flame", "Dragon Force", "Igneel Flame", "E.N.D Form", "Seven Flames"] },
+      { id: 18, name: "Meliodas", anime: "Seven Deadly Sins", keywords: ["meliodas"], hairStyle: "meliodas", headAcc: "demonmark", weapon: "lostvayne", hairColor: "#facc15", outfitColor: "#1e293b", pantsColor: "#0f172a", skinColor: "#fed7aa", auraColor: "#7e22ce", proj: "🌑",
+        stages: ["Mode Base", "Demon Mark", "Berserk Mode", "Assault Mode", "Demon King", "True Magic"] },
+      { id: 19, name: "Escanor", anime: "Seven Deadly Sins", keywords: ["escanor"], hairStyle: "escanor", headAcc: "mustache_ginger", weapon: "axe", hairColor: "#f97316", outfitColor: "#eab308", pantsColor: "#78350f", skinColor: "#fed7aa", auraColor: "#facc15", proj: "☀️",
+        stages: ["Night Form", "Morning Pride", "Noon Sun", "Sacred Rhitta", "The One", "The One Ultimate"] },
+      { id: 20, name: "Eren Yeager", anime: "Attack on Titan", keywords: ["eren", "yeager"], hairStyle: "eren", headAcc: "titan", weapon: "katana", hairColor: "#451a03", outfitColor: "#78350f", pantsColor: "#f8fafc", skinColor: "#fed7aa", auraColor: "#dc2626", proj: "🦴",
+        stages: ["Mode Base", "Attack Titan", "Hardening", "Warhammer", "Founding Titan", "The Rumbling"] },
+      { id: 21, name: "Levi Ackerman", anime: "Attack on Titan", keywords: ["levi", "ackerman"], hairStyle: "levi", headAcc: "cravat", weapon: "katana", hairColor: "#0f172a", outfitColor: "#15803d", pantsColor: "#f8fafc", skinColor: "#ffedd5", auraColor: "#38bdf8", proj: "⚔️",
+        stages: ["Scout Mode", "ODM Gear", "Spin Beyblade", "Ackerbond", "Beast Slayer", "Humanity Strongest"] },
+      { id: 22, name: "Saitama", anime: "One Punch Man", keywords: ["saitama"], hairStyle: "bald", headAcc: "cape", weapon: "fist", hairColor: "#fed7aa", outfitColor: "#eab308", pantsColor: "#ca8a04", skinColor: "#fed7aa", auraColor: "#ef4444", proj: "👊",
+        stages: ["Casual Mode", "Normal Punch", "Consecutive", "Serious Series", "Omni-Directional", "Table Flip"] },
+      { id: 23, name: "Genos", anime: "One Punch Man", keywords: ["genos"], hairStyle: "genos", headAcc: "cyborg", weapon: "flame", hairColor: "#fef08a", outfitColor: "#1e293b", pantsColor: "#0f172a", skinColor: "#ffedd5", auraColor: "#f97316", proj: "🔥",
+        stages: ["Mode Base", "Arms Mode", "G4 Upgrade", "Spiral Incinerate", "Blue Dragon", "10-Second Mode"] },
+      { id: 24, name: "Denji", anime: "Chainsaw Man", keywords: ["denji", "chainsaw"], hairStyle: "denji", headAcc: "chainsaw", weapon: "chainsaw", hairColor: "#facc15", outfitColor: "#f8fafc", pantsColor: "#0f172a", skinColor: "#fed7aa", auraColor: "#dc2626", proj: "🪚",
+        stages: ["Mode Base", "Chainsaw Head", "Hybrid Devil", "Bomb Clash", "Hero of Hell", "Pochita True Form"] },
+      { id: 25, name: "Yuji Itadori", anime: "Jujutsu Kaisen", keywords: ["yuji", "itadori"], hairStyle: "yuji", headAcc: "hoodie", weapon: "fist", hairColor: "#fb7185", outfitColor: "#1e1b4b", pantsColor: "#0f172a", skinColor: "#fed7aa", auraColor: "#ef4444", proj: "🖤",
+        stages: ["Mode Base", "Divergent Fist", "Black Flash", "Sukuna Vessel", "Blood Manip", "Awakened Soul"] },
+      { id: 26, name: "Jotaro Kujo", anime: "JoJo's Bizarre", keywords: ["jotaro", "jojo"], hairStyle: "jotaro", headAcc: "cap", weapon: "fist", hairColor: "#0f172a", outfitColor: "#1e1b4b", pantsColor: "#0f172a", skinColor: "#fed7aa", auraColor: "#8b5cf6", proj: "👊",
+        stages: ["Mode Base", "Star Platinum", "Ora Barrage", "Time Stop 2s", "SP: The World", "Over Heaven"] },
+      { id: 27, name: "DIO", anime: "JoJo's Bizarre", keywords: ["dio", "brando"], hairStyle: "dio", headAcc: "heartband", weapon: "fist", hairColor: "#facc15", outfitColor: "#ca8a04", pantsColor: "#854d0e", skinColor: "#fef08a", auraColor: "#eab308", proj: "⏱️",
+        stages: ["Vampire", "The World", "Muda Barrage", "Road Roller", "High DIO", "Heaven Ascension"] },
+      { id: 28, name: "Edward Elric", anime: "Fullmetal Alchemist", keywords: ["edward", "elric", "fullmetal"], hairStyle: "edward", headAcc: "coat", weapon: "automail", hairColor: "#facc15", outfitColor: "#dc2626", pantsColor: "#09090b", skinColor: "#fed7aa", auraColor: "#38bdf8", proj: "⚡",
+        stages: ["Mode Base", "Automail Blade", "Clap Alchemy", "Stone Boost", "Truth Gate", "Fullmetal"] },
+      { id: 29, name: "Yusuke Urameshi", anime: "Yu Yu Hakusho", keywords: ["yusuke", "urameshi"], hairStyle: "yusuke", headAcc: "none", weapon: "spiritgun", hairColor: "#0f172a", outfitColor: "#15803d", pantsColor: "#14532d", skinColor: "#fed7aa", auraColor: "#38bdf8", proj: "👉",
+        stages: ["Mode Base", "Spirit Gun", "Spirit Wave", "Mazoku Form", "Demon King", "Sacred Energy"] },
+      { id: 30, name: "Shirohige", anime: "One Piece", keywords: ["shirohige", "whitebeard"], hairStyle: "bandana", headAcc: "mustache_white", weapon: "bisento", hairColor: "#f8fafc", outfitColor: "#f8fafc", pantsColor: "#1e293b", skinColor: "#fed7aa", auraColor: "#38bdf8", proj: "💥",
+        stages: ["Gura-Gura", "Murakumogiri", "Quake Tilt", "Marineford", "World Shaker", "Primebeard"] },
+      { id: 31, name: "Madara Uchiha", anime: "Naruto", keywords: ["madara"], hairStyle: "madara", headAcc: "armor", weapon: "gunbai", hairColor: "#0f172a", outfitColor: "#991b1b", pantsColor: "#18181b", skinColor: "#ffedd5", auraColor: "#6366f1", proj: "☄️",
+        stages: ["Mangekyou", "Eternal MS", "Rinnegan", "Edo Tensei", "Ten-Tails", "Infinite Tsukuyomi"] },
+      { id: 32, name: "Itachi Uchiha", anime: "Naruto", keywords: ["itachi"], hairStyle: "itachi", headAcc: "rogueband", weapon: "flame", hairColor: "#0f172a", outfitColor: "#18181b", pantsColor: "#09090b", skinColor: "#ffedd5", auraColor: "#dc2626", proj: "🔥",
+        stages: ["ANBU", "Sharingan", "Tsukuyomi", "Amaterasu", "Susanoo", "Totsuka & Yata"] },
+      { id: 33, name: "Ken Kaneki", anime: "Tokyo Ghoul", keywords: ["kaneki", "ken"], hairStyle: "kaneki", headAcc: "ghoulmask", weapon: "kagune", hairColor: "#f8fafc", outfitColor: "#09090b", pantsColor: "#09090b", skinColor: "#ffedd5", auraColor: "#dc2626", proj: "🩸",
+        stages: ["Eyepatch", "Centipede", "Black Reaper", "One-Eyed King", "Dragon Kakuja", "Post-Dragon"] },
+      { id: 34, name: "Mob (Shigeo)", anime: "Mob Psycho 100", keywords: ["mob", "shigeo"], hairStyle: "bowl", headAcc: "none", weapon: "orb", hairColor: "#0f172a", outfitColor: "#1e293b", pantsColor: "#0f172a", skinColor: "#ffedd5", auraColor: "#a855f7", proj: "🔮",
+        stages: ["Mode Base", "50% Power", "100% Courage", "100% Rage", "???% Form", "Awakened Esper"] },
+      { id: 35, name: "Gintoki Sakata", anime: "Gintama", keywords: ["gintoki", "gintama"], hairStyle: "gintoki", headAcc: "none", weapon: "bokuto", hairColor: "#e2e8f0", outfitColor: "#f8fafc", pantsColor: "#0f172a", skinColor: "#ffedd5", auraColor: "#38bdf8", proj: "⚔️",
+        stages: ["Wooden Sword", "Shiroyasha", "Rage Mode", "Benizakura", "Silver Soul", "Final Slash"] },
+      { id: 36, name: "Sung Jin-Woo", anime: "Solo Leveling", keywords: ["jinwoo", "sung"], hairStyle: "jinwoo", headAcc: "none", weapon: "dagger", hairColor: "#0f172a", outfitColor: "#1e1b4b", pantsColor: "#09090b", skinColor: "#ffedd5", auraColor: "#7e22ce", proj: "🗡️",
+        stages: ["E-Rank", "Assassin", "Necromancer", "Shadow Monarch", "Black Heart", "True Monarch"] }
+    ];
+
+    const STAGE_MULTIPLIERS = [1.0, 1.3, 1.6, 2.0, 2.5, 3.5];
+    const STAGE_SCALES      = [0.94, 0.99, 1.05, 1.10, 1.15, 1.22];
+
+    /* ==========================================================================
+       2. ANIME-FAITHFUL CHIBI SVG CHARACTER ENGINE (36 UNIQUE DESIGNS)
+       ========================================================================== */
+    function buildCharacterStageSVG(fighter, stage) {
+      const id = fighter.id;
+      let skin = fighter.skinColor;
+      let hair = fighter.hairColor;
+      let outfit = fighter.outfitColor;
+      let pants = fighter.pantsColor || '#1e293b';
+      let aura = fighter.auraColor;
+      let eyeLeftColor = '#0f172a';
+      let eyeRightColor = '#0f172a';
+      let hakiArms = false;
+      let tailsCount = 0;
+      let tailColor = '#facc15';
+      let gudodama = false;
+      let cloudScarf = false;
+      let lightningColor = null;
+      let devilWing = false;
+
+      // Signature Base Eye Colors
+      if (id === 8 || id === 31 || id === 32) { eyeLeftColor = '#dc2626'; eyeRightColor = '#dc2626'; }
+      if (id === 33) { eyeLeftColor = '#0f172a'; eyeRightColor = '#dc2626'; }
+      if (id === 35) { eyeLeftColor = '#991b1b'; eyeRightColor = '#991b1b'; }
+      if (id === 36) { eyeLeftColor = '#38bdf8'; eyeRightColor = '#38bdf8'; }
+
+      // Stage Evolution Overrides
+      if (stage >= 2) {
+        if (id === 6) { eyeLeftColor = '#38bdf8'; eyeRightColor = '#38bdf8'; }
+        if (id === 8 || id === 31) { eyeLeftColor = '#a855f7'; }
+        if (id === 14) { lightningColor = '#38bdf8'; }
+      }
+      if (stage === 3) {
+        if (id === 1) { skin = '#7f1d1d'; hair = '#991b1b'; outfit = '#18181b'; tailsCount = 4; tailColor = '#dc2626'; }
+        if (id === 2 || id === 30) { hakiArms = true; cloudScarf = true; }
+        if (id === 3 || id === 4) { hair = '#facc15'; aura = '#facc15'; eyeLeftColor = '#10b981'; eyeRightColor = '#10b981'; }
+        if (id === 15 || id === 18) { devilWing = true; }
+      } else if (stage === 4) {
+        if (id === 1) { skin = '#fde047'; hair = '#fef08a'; outfit = '#f59e0b'; tailsCount = 9; tailColor = '#facc15'; }
+        if (id === 2) { hakiArms = true; cloudScarf = true; lightningColor = '#c084fc'; }
+        if (id === 3 || id === 4) { hair = '#ef4444'; aura = '#ef4444'; eyeLeftColor = '#ef4444'; eyeRightColor = '#ef4444'; }
+        if (id === 15 || id === 18) { devilWing = true; lightningColor = '#dc2626'; }
+      } else if (stage === 5) {
+        if (id === 1) { skin = '#fef08a'; hair = '#ffffff'; tailsCount = 9; gudodama = true; }
+        if (id === 2) { hair = '#ffffff'; outfit = '#ffffff'; pants = '#f8fafc'; cloudScarf = true; lightningColor = '#facc15'; }
+        if (id === 3) { hair = '#38bdf8'; aura = '#38bdf8'; lightningColor = '#38bdf8'; eyeLeftColor = '#38bdf8'; eyeRightColor = '#38bdf8'; }
+        if (id === 4) { hair = '#1d4ed8'; aura = '#3b82f6'; lightningColor = '#60a5fa'; eyeLeftColor = '#3b82f6'; eyeRightColor = '#3b82f6'; }
+        if (id === 34) { hair = '#ffffff'; aura = '#e879f9'; lightningColor = '#f0abfc'; }
+        if (![1, 2, 3, 4].includes(id)) {
+          cloudScarf = true;
+          lightningColor = aura;
+        }
+      } else if (stage === 6) {
+        if (id === 1) { skin = '#fdba74'; hair = '#f97316'; outfit = '#dc2626'; tailsCount = 9; tailColor = '#ea580c'; lightningColor = '#ef4444'; }
+        else if (id === 2) { skin = '#18181b'; hair = '#f8fafc'; outfit = '#09090b'; pants = '#09090b'; hakiArms = true; cloudScarf = true; lightningColor = '#ef4444'; }
+        else if (id === 3) { hair = '#f8fafc'; aura = '#e0f2fe'; lightningColor = '#ffffff'; eyeLeftColor = '#e2e8f0'; eyeRightColor = '#e2e8f0'; }
+        else if (id === 4) { hair = '#a855f7'; aura = '#9333ea'; lightningColor = '#c084fc'; eyeLeftColor = '#a855f7'; eyeRightColor = '#a855f7'; }
+        else if (id === 34) { hair = '#ffffff'; aura = '#ffffff'; lightningColor = '#e879f9'; }
+        else {
+          lightningColor = '#facc15';
+          cloudScarf = true;
+          if (id === 15 || id === 18 || id === 36) devilWing = true;
+        }
+      }
+
+      // 1. Aura
+      const auraBurst = stage >= 2 ? `
+        <ellipse cx="100" cy="112" rx="${56 + stage * 5}" ry="${76 + stage * 5}" fill="${aura}" fill-opacity="${0.22 + stage * 0.04}">
+          <animate attributeName="opacity" values="0.18;0.45;0.18" dur="0.72s" repeatCount="indefinite"/>
+        </ellipse>
+      ` : '';
+
+      // 2. Back Layer (Tails, Kagune, Devil Wing, Capes, Cloaks)
+      let backLayerSvg = '';
+      if (tailsCount > 0) {
+        const angles = tailsCount === 4 ? [-55, -22, 22, 55] : [-72, -54, -36, -18, 0, 18, 36, 54, 72];
+        backLayerSvg += `<g opacity="0.94">` + angles.map((deg, idx) => `
+          <path d="M 100 144 Q ${100 + deg * 1.35} 88 ${100 + deg * 1.65} ${26 + (idx % 2) * 12}" fill="none" stroke="${tailColor}" stroke-width="${stage === 6 ? 11 : 8}" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" values="-5 100 144; 5 100 144; -5 100 144" dur="${0.5 + (idx % 3) * 0.14}s" repeatCount="indefinite"/>
+          </path>
+        `).join('') + `</g>`;
+      }
+      if (id === 33) {
+        backLayerSvg += `<g opacity="0.95">
+          <path d="M 96 136 Q 36 118 16 62" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/>
+          <path d="M 96 142 Q 28 142 14 106" fill="none" stroke="#991b1b" stroke-width="9" stroke-linecap="round"/>
+          <path d="M 104 136 Q 164 118 184 62" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/>
+          <path d="M 104 142 Q 172 142 186 106" fill="none" stroke="#991b1b" stroke-width="9" stroke-linecap="round"/>
+        </g>`;
+      }
+      if (devilWing) {
+        backLayerSvg += `<path d="M 124 106 Q 176 58 192 98 Q 162 114 176 138 Q 144 132 124 136 Z" fill="#09090b" stroke="#dc2626" stroke-width="2.5"/>`;
+      }
+      if (id === 22) {
+        backLayerSvg += `<polygon points="66,96 134,96 150,180 50,180" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>`;
+      }
+      if (id === 30) {
+        backLayerSvg += `<polygon points="56,94 144,94 160,182 40,182" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/><rect x="56" y="94" width="88" height="10" fill="#eab308"/>`;
+      }
+      if (id === 21 || id === 20) {
+        backLayerSvg += `<polygon points="62,95 138,95 152,166 48,166" fill="#15803d" stroke="#052e16" stroke-width="2"/>`;
+      }
+      if (id === 32) {
+        backLayerSvg += `<polygon points="64,95 136,95 148,178 52,178" fill="#09090b" stroke="#dc2626" stroke-width="2"/>`;
+      }
+
+      const gudodamaSvg = gudodama ? `
+        <g>
+          <circle cx="32" cy="58" r="7" fill="#09090b" stroke="#fef08a" stroke-width="1.5"/>
+          <circle cx="52" cy="28" r="7" fill="#09090b" stroke="#fef08a" stroke-width="1.5"/>
+          <circle cx="100" cy="14" r="7" fill="#09090b" stroke="#fef08a" stroke-width="1.5"/>
+          <circle cx="148" cy="28" r="7" fill="#09090b" stroke="#fef08a" stroke-width="1.5"/>
+          <circle cx="168" cy="58" r="7" fill="#09090b" stroke="#fef08a" stroke-width="1.5"/>
+        </g>
+      ` : '';
+
+      const cloudScarfSvg = cloudScarf ? `
+        <g fill="${stage === 6 && id === 2 ? '#3f3f46' : '#ffffff'}" stroke="#475569" stroke-width="2" opacity="0.94">
+          <circle cx="44" cy="108" r="11"/>
+          <circle cx="36" cy="126" r="10"/>
+          <circle cx="156" cy="108" r="11"/>
+          <circle cx="164" cy="126" r="10"/>
+          <path d="M 44 98 Q 100 76 156 98" fill="none" stroke="${stage === 6 && id === 2 ? '#3f3f46' : '#ffffff'}" stroke-width="9" stroke-linecap="round"/>
+        </g>
+      ` : '';
+
+      const lightningSvg = lightningColor ? `
+        <g stroke="${lightningColor}" stroke-width="3" fill="none" stroke-linecap="round">
+          <polyline points="22,68 42,84 28,104 48,118"><animate attributeName="opacity" values="1;0.1;1" dur="0.26s" repeatCount="indefinite"/></polyline>
+          <polyline points="178,64 158,80 172,98 152,114"><animate attributeName="opacity" values="0.1;1;0.1" dur="0.30s" repeatCount="indefinite"/></polyline>
+        </g>
+      ` : '';
+
+      // 3. Signature Torso Details
+      let torsoDetailSvg = `<line x1="100" y1="96" x2="100" y2="146" stroke="rgba(255,255,255,0.28)" stroke-width="2.5"/>`;
+      if (id === 1) {
+        torsoDetailSvg = `
+          <rect x="72" y="94" width="56" height="15" rx="4" fill="#18181b"/>
+          <line x1="100" y1="94" x2="100" y2="148" stroke="#18181b" stroke-width="3"/>
+          <circle cx="86" cy="122" r="5" fill="none" stroke="#dc2626" stroke-width="2"/>
+        `;
+      } else if (id === 2) {
+        torsoDetailSvg = `
+          <rect x="85" y="94" width="30" height="44" fill="${skin}"/>
+          <path d="M 92 106 L 108 122 M 108 106 L 92 122" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="72" y="134" width="56" height="12" fill="#eab308" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="80" cy="112" r="2.2" fill="#facc15"/><circle cx="80" cy="124" r="2.2" fill="#facc15"/>
+        `;
+      } else if (id === 3) {
+        torsoDetailSvg = `
+          <polygon points="86,94 114,94 100,114" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="72" y="133" width="56" height="11" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="114" cy="112" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+        `;
+      } else if (id === 4) {
+        torsoDetailSvg = `
+          <rect x="75" y="96" width="50" height="36" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+          <rect x="79" y="102" width="18" height="12" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="103" y="102" width="18" height="12" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="68" y="92" width="16" height="10" rx="2" fill="#f8fafc" stroke="#eab308" stroke-width="2"/>
+          <rect x="116" y="92" width="16" height="10" rx="2" fill="#f8fafc" stroke="#eab308" stroke-width="2"/>
+        `;
+      } else if (id === 5) {
+        torsoDetailSvg = `
+          <polygon points="88,94 112,94 100,116" fill="#ffffff"/>
+          <line x1="74" y1="96" x2="126" y2="146" stroke="#dc2626" stroke-width="7"/>
+          <line x1="74" y1="96" x2="126" y2="146" stroke="#ffffff" stroke-width="2"/>
+        `;
+      } else if (id === 6 || id === 25) {
+        torsoDetailSvg = id === 6
+          ? `<line x1="100" y1="94" x2="100" y2="148" stroke="#09090b" stroke-width="2.5"/><circle cx="105" cy="105" r="2.5" fill="#facc15"/>`
+          : `<path d="M 76 94 Q 100 112 124 94" fill="#dc2626" stroke="#0f172a" stroke-width="2"/><circle cx="100" cy="116" r="2.5" fill="#facc15"/>`;
+      } else if (id === 7) {
+        torsoDetailSvg = `
+          <path d="M 82 94 L 100 122 L 118 94" fill="none" stroke="#09090b" stroke-width="5"/>
+          <rect x="72" y="132" width="56" height="12" fill="#09090b"/>
+        `;
+      } else if (id === 8) {
+        torsoDetailSvg = `
+          <rect x="72" y="128" width="56" height="12" rx="4" fill="#7e22ce" stroke="#0f172a" stroke-width="2"/>
+          <line x1="82" y1="128" x2="118" y2="140" stroke="#c084fc" stroke-width="2"/>
+        `;
+      } else if (id === 9) {
+        torsoDetailSvg = `
+          <path d="M 84 94 L 100 116 L 116 94" fill="${skin}"/>
+          <rect x="72" y="128" width="56" height="16" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+        `;
+      } else if (id === 10) {
+        torsoDetailSvg = `
+          <rect x="72" y="94" width="14" height="18" fill="#09090b"/><rect x="100" y="94" width="14" height="18" fill="#09090b"/>
+          <rect x="86" y="112" width="14" height="18" fill="#09090b"/><rect x="114" y="112" width="14" height="18" fill="#09090b"/>
+          <rect x="72" y="130" width="14" height="18" fill="#09090b"/><rect x="100" y="130" width="14" height="18" fill="#09090b"/>
+          <rect x="94" y="94" width="12" height="54" fill="#18181b"/>
+          <rect x="72" y="136" width="56" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+        `;
+      } else if (id === 11) {
+        torsoDetailSvg = `
+          <path d="M 84 94 L 100 118 L 116 94" fill="#0f172a"/>
+          <rect x="72" y="134" width="56" height="10" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
+        `;
+      } else if (id === 12) {
+        torsoDetailSvg = `
+          <path d="M 78 96 L 122 144 M 122 96 L 78 144" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+          <rect x="72" y="135" width="56" height="10" fill="#16a34a" stroke="#0f172a" stroke-width="2"/>
+        `;
+      } else if (id === 17) {
+        torsoDetailSvg = `
+          <rect x="70" y="92" width="60" height="14" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+          <line x1="82" y1="92" x2="82" y2="106" stroke="#0f172a" stroke-width="3"/>
+          <line x1="100" y1="92" x2="100" y2="106" stroke="#0f172a" stroke-width="3"/>
+          <line x1="118" y1="92" x2="118" y2="106" stroke="#0f172a" stroke-width="3"/>
+          <rect x="92" y="106" width="16" height="42" fill="${skin}"/>
+        `;
+      } else if (id === 18) {
+        torsoDetailSvg = `
+          <rect x="88" y="94" width="24" height="44" fill="#ffffff"/>
+          <polygon points="96,96 104,96 102,126 98,126" fill="#dc2626"/>
+        `;
+      } else if (id === 24) {
+        torsoDetailSvg = `
+          <polygon points="96,96 104,96 103,134 97,134" fill="#0f172a"/>
+          <circle cx="100" cy="116" r="5" fill="none" stroke="#f97316" stroke-width="2.5"/>
+        `;
+      } else if (id === 26) {
+        torsoDetailSvg = `
+          <path d="M 80 96 Q 94 114 106 100" fill="none" stroke="#facc15" stroke-width="3.5" stroke-dasharray="3,2"/>
+          <rect x="72" y="136" width="56" height="9" fill="#ec4899"/>
+        `;
+      } else if (id === 27) {
+        torsoDetailSvg = `
+          <rect x="90" y="94" width="20" height="42" fill="#09090b"/>
+          <rect x="72" y="135" width="56" height="10" fill="#16a34a"/>
+          <circle cx="100" cy="140" r="4" fill="#facc15"/>
+        `;
+      } else if (id === 30) {
+        torsoDetailSvg = `
+          <rect x="74" y="94" width="52" height="46" fill="${skin}"/>
+          <path d="M 88 106 L 112 126 M 112 106 L 88 126" stroke="#b45309" stroke-width="2.5"/>
+          <rect x="72" y="136" width="56" height="11" fill="#dc2626"/>
+        `;
+      } else if (id === 31) {
+        torsoDetailSvg = `
+          <line x1="72" y1="110" x2="128" y2="110" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="72" y1="126" x2="128" y2="126" stroke="#0f172a" stroke-width="2.5"/>
+          <rect x="94" y="94" width="12" height="54" fill="#18181b"/>
+        `;
+      } else if (id === 32) {
+        torsoDetailSvg = `
+          <rect x="72" y="90" width="56" height="10" rx="3" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
+          <ellipse cx="86" cy="116" rx="8" ry="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+          <ellipse cx="114" cy="134" rx="8" ry="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+        `;
+      } else if (id === 35) {
+        torsoDetailSvg = `
+          <path d="M 84 94 L 104 128 L 116 94" fill="none" stroke="#0284c7" stroke-width="4"/>
+          <rect x="72" y="136" width="56" height="10" fill="#0284c7"/>
+        `;
+      }
+
+      // 4. Back Hair + Front Anime Bangs (Rendered OVER Head so hair looks 100% Anime!)
+      let backHairSvg = '';
+      let frontBangsSvg = '';
+      const hs = fighter.hairStyle;
+
+      if (hs === 'bald') {
+        frontBangsSvg = `<ellipse cx="84" cy="44" rx="9" ry="4" fill="#ffffff" opacity="0.6"/>`;
+      } else if (hs === 'goku') {
+        backHairSvg = `<polygon points="56,64 14,48 50,38 18,20 62,28 52,2 92,24 104,2 118,26 158,12 136,36 176,38 142,64" fill="${hair}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>`;
+        frontBangsSvg = `<polygon points="68,36 78,52 90,38 102,54 114,38 128,48 134,36" fill="${hair}" stroke="#0f172a" stroke-width="2"/>`;
+      } else if (hs === 'vegeta') {
+        backHairSvg = `<polygon points="56,62 44,22 72,10 100,0 128,10 156,22 144,62" fill="${hair}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>`;
+        frontBangsSvg = `<polygon points="62,36 86,36 100,53 114,36 138,36 138,44 114,42 100,56 86,42 62,44" fill="${hair}" stroke="#0f172a" stroke-width="2"/>`;
+      } else if (hs === 'sasuke' || hs === 'itachi') {
+        backHairSvg = `<polygon points="52,66 24,38 56,34 46,12 86,28 100,8 114,28 154,12 144,34 176,38 148,66" fill="${hair}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>`;
+        frontBangsSvg = `
+          <polygon points="62,40 75,40 71,84 62,78" fill="${hair}" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="138,40 125,40 129,84 138,78" fill="${hair}" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="75,38 92,50 100,40 108,50 125,38" fill="${hair}" stroke="#0f172a" stroke-width="2"/>
+        `;
+      } else if (hs === 'gon') {
+        backHairSvg = `<polygon points="56,60 46,12 74,20 86,-2 100,16 114,-2 126,20 154,12 144,60" fill="${hair}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>`;
+        frontBangsSvg = `<polygon points="68,36 84,48 100,38 116,48 132,36" fill="${hair}" stroke="#0f172a" stroke-width="2"/>`;
+      } else if (hs === 'deku' || hs === 'gintoki') {
+        backHairSvg = `
+          <g fill="${hair}" stroke="#0f172a" stroke-width="2.5">
+            <circle cx="60" cy="48" r="15"/><circle cx="78" cy="30" r="17"/><circle cx="102" cy="25" r="18"/>
+            <circle cx="126" cy="30" r="16"/><circle cx="140" cy="48" r="15"/>
+          </g>
+        `;
+        frontBangsSvg = `<path d="M 64 42 Q 80 54 96 42 Q 112 54 136 42" fill="${hair}" stroke="#0f172a" stroke-width="2"/>`;
+      } else if (hs === 'bowl') {
+        frontBangsSvg = `<path d="M 58 54 Q 58 24 100 24 Q 142 24 142 54 L 122 50 L 100 53 L 78 50 Z" fill="${hair}" stroke="#0f172a" stroke-width="3"/>`;
+      } else if (hs === 'madara' || hs === 'eren') {
+        backHairSvg = `
+          <polygon points="46,98 40,46 66,20 100,12 134,20 160,46 154,98" fill="${hair}" stroke="#0f172a" stroke-width="3"/>
+          <polygon points="54,54 30,24 66,34 100,10 134,34 170,24 146,54" fill="${hair}" stroke="#0f172a" stroke-width="2.5"/>
+        `;
+        frontBangsSvg = `<polygon points="64,38 82,54 100,40 118,54 136,38" fill="${hair}" stroke="#0f172a" stroke-width="2"/>`;
+      } else if (hs === 'yusuke' || hs === 'escanor' || hs === 'sukuna') {
+        backHairSvg = `<polygon points="58,56 52,20 82,14 100,8 118,14 148,20 142,56" fill="${hair}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>`;
+      } else if (hs === 'levi' || hs === 'jinwoo') {
+        frontBangsSvg = `<path d="M 58 56 Q 60 24 100 24 Q 140 24 142 56 L 122 44 L 100 58 L 78 44 Z" fill="${hair}" stroke="#0f172a" stroke-width="3"/>`;
+      } else if (hs === 'edward') {
+        backHairSvg = `<polygon points="56,56 44,28 74,32 100,20 126,32 156,28 144,56" fill="${hair}" stroke="#0f172a" stroke-width="3"/>`;
+        frontBangsSvg = `
+          <path d="M 100 22 Q 108 2 122 12" fill="none" stroke="${hair}" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="64,38 84,52 100,40 116,52 136,38" fill="${hair}" stroke="#0f172a" stroke-width="2"/>
+        `;
+      } else if (hs === 'zoro') {
+        backHairSvg = `<polygon points="58,54 50,30 72,22 88,16 100,20 112,16 128,22 150,30 142,54" fill="${hair}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>`;
+        frontBangsSvg = `<polygon points="66,38 84,48 100,38 116,48 134,38" fill="${hair}" stroke="#0f172a" stroke-width="2"/>`;
+      } else {
+        backHairSvg = `<polygon points="54,58 30,26 66,36 80,10 100,30 120,10 134,36 170,26 146,58" fill="${hair}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>`;
+        frontBangsSvg = `<polygon points="66,38 82,50 100,38 118,50 134,38" fill="${hair}" stroke="#0f172a" stroke-width="2"/>`;
+      }
+
+      // 5. Head Accessories & Facial Markings
+      let accSvg = '';
+      const acc = fighter.headAcc;
+      if (acc === 'strawhat') {
+        accSvg = `
+          <ellipse cx="100" cy="40" rx="68" ry="9" fill="#eab308" stroke="#713f12" stroke-width="2.5"/>
+          <path d="M 62 40 Q 64 16 100 16 Q 136 16 138 40 Z" fill="#eab308" stroke="#713f12" stroke-width="2.5"/>
+          <rect x="63" y="33" width="74" height="6" fill="#dc2626"/>
+        `;
+      } else if (acc === 'headband' || acc === 'rogueband') {
+        accSvg = `
+          <rect x="61" y="41" width="78" height="12" rx="3" fill="#1e293b"/>
+          <rect x="78" y="39" width="44" height="16" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+          <circle cx="100" cy="47" r="4" fill="none" stroke="#334155" stroke-width="1.5"/>
+          ${acc === 'rogueband' ? `<line x1="82" y1="47" x2="118" y2="47" stroke="#0f172a" stroke-width="2.5"/>` : ''}
+        `;
+      } else if (acc === 'blackbull') {
+        accSvg = `
+          <rect x="61" y="41" width="78" height="12" rx="3" fill="#09090b"/>
+          <polygon points="92,41 100,51 108,41" fill="#facc15"/>
+        `;
+      } else if (acc === 'blindfold') {
+        if (stage >= 3) {
+          accSvg = `<rect x="72" y="57" width="17" height="13" rx="3" fill="#38bdf8" opacity="0.45"/><rect x="111" y="57" width="17" height="13" rx="3" fill="#38bdf8" opacity="0.45"/>`;
+        } else {
+          accSvg = `<rect x="61" y="52" width="78" height="19" rx="4" fill="#09090b" stroke="#38bdf8" stroke-width="1.5"/>`;
+        }
+      } else if (acc === 'chainsaw') {
+        if (stage >= 2) {
+          accSvg = `
+            <rect x="92" y="0" width="16" height="50" rx="3" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/>
+            <rect x="62" y="44" width="76" height="44" rx="10" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+            <polygon points="72,62 86,56 86,68" fill="#fef08a"/><polygon points="128,62 114,56 114,68" fill="#fef08a"/>
+            <rect x="74" y="74" width="52" height="10" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+          `;
+        }
+      } else if (acc === 'cap') {
+        accSvg = `
+          <rect x="60" y="34" width="80" height="18" rx="4" fill="#0f172a"/>
+          <path d="M 60 48 L 140 48 L 160 55 L 60 55 Z" fill="#0f172a" stroke="#facc15" stroke-width="2"/>
+          <circle cx="100" cy="43" r="4" fill="#facc15"/>
+        `;
+      } else if (acc === 'ghoulmask') {
+        accSvg = stage >= 2
+          ? `<rect x="62" y="54" width="76" height="38" rx="10" fill="#18181b" stroke="#0f172a" stroke-width="2.5"/><rect x="74" y="58" width="15" height="12" rx="3" fill="#09090b"/><rect x="111" y="58" width="15" height="12" rx="3" fill="#dc2626"/><rect x="78" y="76" width="44" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>`
+          : `<rect x="73" y="57" width="16" height="14" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>`;
+      } else if (acc === 'bandana') {
+        if (id === 9 && stage >= 2) {
+          accSvg = `<rect x="61" y="36" width="78" height="18" rx="4" fill="#09090b" stroke="#22c55e" stroke-width="1.5"/>`;
+        } else if (id === 30) {
+          accSvg = `<rect x="61" y="36" width="78" height="18" rx="4" fill="#09090b" stroke="#f8fafc" stroke-width="2"/>`;
+        }
+      } else if (acc === 'mask') {
+        accSvg = `<polygon points="62,56 96,62 62,70" fill="#09090b"/><polygon points="138,56 104,62 138,70" fill="#09090b"/>`;
+      } else if (acc === 'heartband') {
+        accSvg = `<rect x="61" y="44" width="78" height="9" fill="#16a34a" stroke="#0f172a" stroke-width="1.5"/><circle cx="100" cy="48" r="5" fill="#facc15"/>`;
+      } else if (acc === 'marks') {
+        accSvg = `
+          <path d="M 88 44 L 100 50 L 112 44" fill="none" stroke="#09090b" stroke-width="3"/>
+          <line x1="66" y1="72" x2="78" y2="75" stroke="#09090b" stroke-width="3"/>
+          <line x1="134" y1="72" x2="122" y2="75" stroke="#09090b" stroke-width="3"/>
+        `;
+      } else if (acc === 'scar') {
+        accSvg = `<path d="M 68 44 L 78 48 L 72 52 L 82 54" fill="none" stroke="#7f1d1d" stroke-width="3" stroke-linecap="round"/>`;
+      } else if (acc === 'demonmark') {
+        accSvg = `<circle cx="76" cy="47" r="5" fill="none" stroke="#4c1d95" stroke-width="2.5"/>`;
+      } else if (acc === 'titan') {
+        accSvg = `<line x1="78" y1="73" x2="75" y2="83" stroke="#991b1b" stroke-width="2.5"/><line x1="122" y1="73" x2="125" y2="83" stroke="#991b1b" stroke-width="2.5"/>`;
+      } else if (acc === 'cyborg') {
+        accSvg = `<rect x="74" y="58" width="15" height="13" rx="3" fill="#09090b"/><circle cx="81" cy="64" r="4" fill="#facc15"/><rect x="111" y="58" width="15" height="13" rx="3" fill="#09090b"/><circle cx="118" cy="64" r="4" fill="#facc15"/>`;
+      }
+
+      // Character-specific cheek details
+      let faceDetailSvg = '';
+      if (id === 1) {
+        faceDetailSvg = `
+          <line x1="65" y1="71" x2="76" y2="71" stroke="#9a3412" stroke-width="2"/><line x1="65" y1="76" x2="76" y2="76" stroke="#9a3412" stroke-width="2"/>
+          <line x1="124" y1="71" x2="135" y2="71" stroke="#9a3412" stroke-width="2"/><line x1="124" y1="76" x2="135" y2="76" stroke="#9a3412" stroke-width="2"/>
+        `;
+      } else if (id === 2) {
+        faceDetailSvg = `<path d="M 112 74 L 124 74 M 116 72 L 116 77 M 120 72 L 120 77" stroke="#7c2d12" stroke-width="1.8"/>`;
+      } else if (id === 9) {
+        faceDetailSvg = `<line x1="76" y1="56" x2="86" y2="74" stroke="#7c2d12" stroke-width="2.5"/>`;
+      } else if (id === 11) {
+        faceDetailSvg = `<circle cx="74" cy="74" r="1.5" fill="#7c2d12"/><circle cx="79" cy="76" r="1.5" fill="#7c2d12"/><circle cx="121" cy="76" r="1.5" fill="#7c2d12"/><circle cx="126" cy="74" r="1.5" fill="#7c2d12"/>`;
+      }
+
+      // Mustaches
+      let mustacheSvg = '';
+      if (acc === 'mustache_white') {
+        mustacheSvg = `<path d="M 46 72 Q 76 66 100 78 Q 124 66 154 72 Q 126 84 100 81 Q 74 84 46 72 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>`;
+      } else if (acc === 'mustache_ginger') {
+        mustacheSvg = `<path d="M 66 78 Q 84 70 100 78 Q 116 70 134 78" fill="none" stroke="#ea580c" stroke-width="6" stroke-linecap="round"/>`;
+      }
+
+      // 6. Signature Weapons
+      let weaponSvg = '';
+      const wp = fighter.weapon;
+      if (wp === 'katana' || wp === 'zangetsu' || wp === 'greatsword' || wp === 'lostvayne' || wp === 'bokuto' || wp === 'dagger') {
+        const bladeW = (wp === 'zangetsu' || wp === 'greatsword') ? 16 : 7;
+        const bladeL = (wp === 'zangetsu' || wp === 'greatsword') ? 82 : (wp === 'dagger' ? 44 : 66);
+        const bladeFill = wp === 'zangetsu' ? '#18181b' : (wp === 'bokuto' ? '#b45309' : (wp === 'dagger' ? '#a855f7' : '#e2e8f0'));
+        weaponSvg = `
+          <rect x="${138 - bladeW / 2}" y="${138 - bladeL}" width="${bladeW}" height="${bladeL}" rx="2" fill="${bladeFill}" stroke="#0f172a" stroke-width="2"/>
+          <rect x="128" y="136" width="20" height="5" rx="2" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>
+        `;
+      } else if (wp === 'santoryu') {
+        weaponSvg = `
+          <line x1="138" y1="138" x2="178" y2="86" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+          <line x1="138" y1="142" x2="184" y2="112" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+        `;
+      } else if (wp === 'axe') {
+        weaponSvg = `
+          <rect x="136" y="72" width="6" height="76" fill="#78350f" stroke="#0f172a" stroke-width="2"/>
+          <path d="M 139 74 L 174 62 L 174 104 L 139 92 Z" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/>
+        `;
+      } else if (wp === 'bisento') {
+        weaponSvg = `
+          <rect x="136" y="54" width="6" height="98" fill="#eab308" stroke="#0f172a" stroke-width="2"/>
+          <path d="M 139 54 Q 162 66 139 84 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+        `;
+      } else if (wp === 'gunbai') {
+        weaponSvg = `
+          <rect x="136" y="96" width="6" height="52" fill="#78350f"/>
+          <ellipse cx="139" cy="82" rx="22" ry="18" fill="#f8fafc" stroke="#991b1b" stroke-width="3"/>
+        `;
+      } else if (wp === 'gauntlet') {
+        weaponSvg = `<rect x="126" y="114" width="26" height="32" rx="6" fill="#15803d" stroke="#f97316" stroke-width="2.5"/>`;
+      } else if (wp === 'chainsaw') {
+        weaponSvg = stage >= 2 ? `<rect x="130" y="102" width="16" height="58" rx="4" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.5"/>` : '';
+      } else if (wp === 'rasengan') {
+        weaponSvg = `
+          <circle cx="138" cy="144" r="${11 + stage * 2}" fill="#38bdf8" fill-opacity="0.9" stroke="#ffffff" stroke-width="2">
+            <animate attributeName="r" values="${9 + stage * 1.8};${14 + stage * 2.2};${9 + stage * 1.8}" dur="0.38s" repeatCount="indefinite"/>
+          </circle>
+        `;
+      } else {
+        weaponSvg = `
+          <circle cx="138" cy="144" r="${10 + stage * 2}" fill="${aura}" fill-opacity="0.88" stroke="#ffffff" stroke-width="2">
+            <animate attributeName="r" values="${8 + stage * 1.8};${13 + stage * 2.2};${8 + stage * 1.8}" dur="0.42s" repeatCount="indefinite"/>
+          </circle>
+        `;
+      }
+
+      const armFill = hakiArms ? '#18181b' : (id === 23 ? '#334155' : skin);
+      const armStroke = hakiArms ? '#dc2626' : '#0f172a';
+      const rightArmFill = id === 28 ? '#cbd5e1' : armFill;
+
+      return `
+        <svg viewBox="0 0 200 205" width="134" height="166" style="overflow: visible;" xmlns="http://www.w3.org/2000/svg">
+          ${auraBurst}
+          ${backLayerSvg}
+          ${gudodamaSvg}
+          ${cloudScarfSvg}
+          ${lightningSvg}
+
+          <!-- LEGS -->
+          <g class="rbx-leg-left">
+            <rect x="75" y="148" width="22" height="42" rx="4" fill="${pants}" stroke="#0f172a" stroke-width="3"/>
+            <rect x="75" y="180" width="22" height="10" rx="2" fill="#0f172a"/>
+          </g>
+          <g class="rbx-leg-right">
+            <rect x="103" y="148" width="22" height="42" rx="4" fill="${pants}" stroke="#0f172a" stroke-width="3"/>
+            <rect x="103" y="180" width="22" height="10" rx="2" fill="#0f172a"/>
+          </g>
+
+          <!-- BACK ARM -->
+          <g class="rbx-arm-back">
+            <rect x="52" y="96" width="20" height="46" rx="5" fill="${armFill}" stroke="${armStroke}" stroke-width="3"/>
+            <rect x="52" y="96" width="20" height="15" rx="3" fill="${outfit}" stroke="#0f172a" stroke-width="2.5"/>
+          </g>
+
+          <!-- TORSO WITH ANIME COSTUME -->
+          <rect x="72" y="94" width="56" height="54" rx="6" fill="${outfit}" stroke="#0f172a" stroke-width="3"/>
+          ${torsoDetailSvg}
+
+          <!-- ANIME CHIBI HEAD (TAPERED CHIN, EARS, FRONT BANGS & EXPRESSIVE EYES) -->
+          <g>
+            ${backHairSvg}
+            <!-- Ears -->
+            <circle cx="60" cy="66" r="6" fill="${skin}" stroke="#0f172a" stroke-width="2.5"/>
+            <circle cx="140" cy="66" r="6" fill="${skin}" stroke="#0f172a" stroke-width="2.5"/>
+            <!-- Anime Face Shape with Tapered Jawline -->
+            <path d="M 62 42 Q 62 34 100 34 Q 138 34 138 42 L 136 74 Q 134 91 100 94 Q 66 91 64 74 Z" fill="${skin}" stroke="#0f172a" stroke-width="3"/>
+            <!-- Eyebrows -->
+            <line x1="72" y1="53" x2="89" y2="57" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="128" y1="53" x2="111" y2="57" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- Left & Right Anime Eyes -->
+            <rect x="74" y="58" width="13" height="13" rx="3.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="76" y="59" width="10" height="11" rx="2.5" fill="${eyeLeftColor}"/>
+            <circle cx="79" cy="62" r="2.3" fill="#ffffff"/>
+            <rect x="113" y="58" width="13" height="13" rx="3.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="114" y="59" width="10" height="11" rx="2.5" fill="${eyeRightColor}"/>
+            <circle cx="117" cy="62" r="2.3" fill="#ffffff"/>
+            ${faceDetailSvg}
+            ${frontBangsSvg}
+            ${accSvg}
+            ${mustacheSvg}
+            <!-- Anime Mouth -->
+            <path d="M 89 81 Q 100 86 111 81" fill="none" stroke="#7c2d12" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+
+          <!-- FRONT ARM + SIGNATURE WEAPON -->
+          <g class="rbx-arm-front">
+            <rect x="128" y="96" width="20" height="46" rx="5" fill="${rightArmFill}" stroke="${armStroke}" stroke-width="3"/>
+            <rect x="128" y="96" width="20" height="15" rx="3" fill="${outfit}" stroke="#0f172a" stroke-width="2.5"/>
+            ${weaponSvg}
+          </g>
+        </svg>
+      `;
+    }
+
+    /* ==========================================================================
+       3. 36-CHARACTER STRICT SINGLE-ELIMINATION TOURNAMENT ENGINE
+       ========================================================================== */
+    const ROUND_NAMES = [
+      "PLAY-IN (36 → 32)",
+      "BABAK 32 BESAR",
+      "BABAK 16 BESAR",
+      "PEREMPAT FINAL",
+      "SEMI FINAL",
+      "GRAND FINAL"
+    ];
+
+    let tournament = {
+      rounds: [],
+      eliminatedIds: [],
+      currentRoundIdx: 0,
+      currentMatchIdx: 0,
+      viewingBracketRoundIdx: 0,
+      champion: null
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildNew36Tournament() {
+      const shuffled = shuffleArray(SHONEN_36_ROSTER);
+      const playInPlayers = shuffled.slice(0, 8);
+      const byePlayers = shuffled.slice(8, 36);
+
+      const round0 = [];
+      for (let i = 0; i < 4; i++) {
+        round0.push({
+          id: `R0_M${i}`,
+          p1: playInPlayers[i * 2],
+          p2: playInPlayers[i * 2 + 1],
+          winner: null,
+          loser: null
+        });
+      }
+
+      const round1Slots = [null, null, null, null, ...byePlayers];
+      const round1 = [];
+      for (let i = 0; i < 16; i++) {
+        round1.push({
+          id: `R1_M${i}`,
+          p1: round1Slots[i * 2],
+          p2: round1Slots[i * 2 + 1],
+          winner: null,
+          loser: null
+        });
+      }
+
+      const round2 = Array.from({ length: 8 }, (_, i) => ({ id: `R2_M${i}`, p1: null, p2: null, winner: null, loser: null }));
+      const round3 = Array.from({ length: 4 }, (_, i) => ({ id: `R3_M${i}`, p1: null, p2: null, winner: null, loser: null }));
+      const round4 = Array.from({ length: 2 }, (_, i) => ({ id: `R4_M${i}`, p1: null, p2: null, winner: null, loser: null }));
+      const round5 = [{ id: `R5_M0`, p1: null, p2: null, winner: null, loser: null }];
+
+      tournament.rounds = [round0, round1, round2, round3, round4, round5];
+      tournament.eliminatedIds = [];
+      tournament.currentRoundIdx = 0;
+      tournament.currentMatchIdx = 0;
+      tournament.viewingBracketRoundIdx = 0;
+      tournament.champion = null;
+
+      loadCurrentMatchToArena();
+    }
+
+    function getCurrentMatchObj() {
+      return tournament.rounds[tournament.currentRoundIdx][tournament.currentMatchIdx];
+    }
+
+    function getNextMatchPreview() {
+      const rIdx = tournament.currentRoundIdx;
+      const mIdx = tournament.currentMatchIdx;
+      const curRound = tournament.rounds[rIdx];
+      if (mIdx + 1 < curRound.length) {
+        const nextM = curRound[mIdx + 1];
+        const n1 = nextM.p1 ? nextM.p1.name : 'Pemenang Play-In';
+        const n2 = nextM.p2 ? nextM.p2.name : 'Menunggu Lawan';
+        return `${n1} VS ${n2}`;
+      } else if (rIdx + 1 < tournament.rounds.length) {
+        const nextR = tournament.rounds[rIdx + 1];
+        const n1 = nextR[0].p1 ? nextR[0].p1.name : 'Pemenang Laga';
+        const n2 = nextR[0].p2 ? nextR[0].p2.name : 'Pemenang Laga';
+        return `${ROUND_NAMES[rIdx + 1]}: ${n1} VS ${n2}`;
+      }
+      return "GRAND FINAL SELESAI (JUARA TURNAMEN!)";
+    }
+
+    function recordMatchResultInBracket(winnerFighter, loserFighter) {
+      const rIdx = tournament.currentRoundIdx;
+      const mIdx = tournament.currentMatchIdx;
+      const match = tournament.rounds[rIdx][mIdx];
+      match.winner = winnerFighter;
+      match.loser = loserFighter;
+
+      if (loserFighter && !tournament.eliminatedIds.includes(loserFighter.id)) {
+        tournament.eliminatedIds.push(loserFighter.id);
+      }
+
+      if (rIdx + 1 < tournament.rounds.length) {
+        const nextMatchIdx = Math.floor(mIdx / 2);
+        const isFirstSlot = (mIdx % 2 === 0);
+        if (isFirstSlot) {
+          tournament.rounds[rIdx + 1][nextMatchIdx].p1 = winnerFighter;
+        } else {
+          tournament.rounds[rIdx + 1][nextMatchIdx].p2 = winnerFighter;
+        }
+      } else {
+        tournament.champion = winnerFighter;
+      }
+
+      const aliveCount = 36 - tournament.eliminatedIds.length;
+      document.getElementById('aliveCountHud').textContent = aliveCount;
+    }
+
+    function advanceTournamentMatch() {
+      clearInterval(state.countdownTimer);
+      document.getElementById('victoryOverlay').classList.add('hidden');
+
+      if (tournament.champion) {
+        buildNew36Tournament();
+        playMatchupRouletteAnimation(() => loadCurrentMatchToArena());
+        return;
+      }
+
+      const curRound = tournament.rounds[tournament.currentRoundIdx];
+      if (tournament.currentMatchIdx + 1 < curRound.length) {
+        tournament.currentMatchIdx++;
+      } else if (tournament.currentRoundIdx + 1 < tournament.rounds.length) {
+        tournament.currentRoundIdx++;
+        tournament.currentMatchIdx = 0;
+      }
+
+      playMatchupRouletteAnimation(() => loadCurrentMatchToArena());
+    }
+
+    function playMatchupRouletteAnimation(onComplete) {
+      const overlay = document.getElementById('rouletteOverlay');
+      const match = getCurrentMatchObj();
+      const targetLeft = match.p1 || SHONEN_36_ROSTER[0];
+      const targetRight = match.p2 || SHONEN_36_ROSTER[1];
+
+      const survivingPool = SHONEN_36_ROSTER.filter(f => !tournament.eliminatedIds.includes(f.id));
+      const pool = survivingPool.length >= 2 ? survivingPool : [targetLeft, targetRight];
+
+      document.getElementById('rouletteRoundSubtitle').textContent =
+        `${ROUND_NAMES[tournament.currentRoundIdx]} • LAGA ${tournament.currentMatchIdx + 1} / ${tournament.rounds[tournament.currentRoundIdx].length}`;
+      document.getElementById('rouletteStatusText').textContent = `Mengundi ${pool.length} Petarung Tersisa...`;
+      overlay.classList.remove('hidden');
+
+      let ticks = 0;
+      const totalTicks = 12;
+      const spinTimer = setInterval(() => {
+        ticks++;
+        playSfx('tap');
+        const randL = ticks < totalTicks ? pool[Math.floor(Math.random() * pool.length)] : targetLeft;
+        const randR = ticks < totalTicks ? pool[Math.floor(Math.random() * pool.length)] : targetRight;
+
+        document.getElementById('rouletteLeftAvatar').innerHTML = buildCharacterStageSVG(randL, 1);
+        document.getElementById('rouletteLeftAnime').textContent = randL.anime;
+        document.getElementById('rouletteLeftName').textContent = randL.name;
+
+        document.getElementById('rouletteRightAvatar').innerHTML = buildCharacterStageSVG(randR, 1);
+        document.getElementById('rouletteRightAnime').textContent = randR.anime;
+        document.getElementById('rouletteRightName').textContent = randR.name;
+
+        if (ticks >= totalTicks) {
+          clearInterval(spinTimer);
+          playSfx('evolve');
+          document.getElementById('rouletteStatusText').textContent = `🔥 ${targetLeft.name.toUpperCase()} VS ${targetRight.name.toUpperCase()}!`;
+          setTimeout(() => {
+            overlay.classList.add('hidden');
+            if (onComplete) onComplete();
+          }, 850);
+        }
+      }, 85);
+    }
+
+    function confirmShuffleNewTournament(fromModal = false) {
+      if (fromModal) {
+        closeBracketModal();
+        closeSetupModal();
+      }
+      if (tournament.champion) {
+        executeConfirmedNewTournament();
+      } else {
+        document.getElementById('confirmResetModal').classList.remove('hidden');
+      }
+    }
+
+    function closeConfirmResetModal() {
+      document.getElementById('confirmResetModal').classList.add('hidden');
+    }
+
+    function executeConfirmedNewTournament() {
+      closeConfirmResetModal();
+      buildNew36Tournament();
+      playMatchupRouletteAnimation(() => loadCurrentMatchToArena());
+    }
+
+    function loadCurrentMatchToArena() {
+      const match = getCurrentMatchObj();
+      const leftF = match.p1 || SHONEN_36_ROSTER[0];
+      const rightF = match.p2 || SHONEN_36_ROSTER[1];
+
+      config.left.fighter = leftF;
+      config.left.name = leftF.name;
+      config.left.anime = leftF.anime;
+      config.left.keywords = ["1", ...leftF.keywords];
+      config.left.auraColor = leftF.auraColor;
+      config.left.stages = leftF.stages;
+
+      config.right.fighter = rightF;
+      config.right.name = rightF.name;
+      config.right.anime = rightF.anime;
+      config.right.keywords = ["2", ...rightF.keywords];
+      config.right.auraColor = rightF.auraColor;
+      config.right.stages = rightF.stages;
+
+      lastRenderedStageKey = { left: '', right: '' };
+      document.getElementById('aliveCountHud').textContent = 36 - tournament.eliminatedIds.length;
+      resetRound(false);
+    }
+
+    /* ==========================================================================
+       4. BATTLE CONFIG, STATE & WEB AUDIO SFX ENGINE
+       ========================================================================== */
+    let config = {
+      maxHp: 3000,
+      tapDmg: 10,
+      megaGifts: ["cap", "topi", "mishka", "beruang", "galaxy", "lion", "singa"],
+      megaDmg: 1000,
+      left: {
+        fighter: SHONEN_36_ROSTER[0],
+        name: SHONEN_36_ROSTER[0].name,
+        anime: SHONEN_36_ROSTER[0].anime,
+        keywords: ["1", "naruto", "uzumaki"],
+        auraColor: SHONEN_36_ROSTER[0].auraColor,
+        stages: SHONEN_36_ROSTER[0].stages,
+        gifts: [
+          { icon: "🌹", label: "Mawar (1 Koin)", matches: ["rose", "mawar"], dmg: 50, stageUp: 0 },
+          { icon: "🫰", label: "Finger Heart (5)", matches: ["finger heart", "heart", "love"], dmg: 150, stageUp: 0 },
+          { icon: "🍩", label: "Donat (30 Koin)", matches: ["doughnut", "donut", "donat"], dmg: 400, stageUp: 1 }
+        ]
+      },
+      right: {
+        fighter: SHONEN_36_ROSTER[1],
+        name: SHONEN_36_ROSTER[1].name,
+        anime: SHONEN_36_ROSTER[1].anime,
+        keywords: ["2", "luffy", "monkey"],
+        auraColor: SHONEN_36_ROSTER[1].auraColor,
+        stages: SHONEN_36_ROSTER[1].stages,
+        gifts: [
+          { icon: "🎵", label: "TikTok (1 Koin)", matches: ["tiktok", "coffee", "kopi"], dmg: 50, stageUp: 0 },
+          { icon: "🐼", label: "Panda (5 Koin)", matches: ["panda", "mic", "ice cream"], dmg: 150, stageUp: 0 },
+          { icon: "💐", label: "Buket (30 Koin)", matches: ["bouquet", "buket", "perfume", "parfum"], dmg: 400, stageUp: 1 }
+        ]
+      }
+    };
+
+    let state = {
+      leftHp: config.maxHp,
+      rightHp: config.maxHp,
+      leftStage: 1,
+      rightStage: 1,
+      leftSupporters: {},
+      rightSupporters: {},
+      viewerSideMemory: {},
+      viewerAvatarMemory: {},
+      customAudioUrls: { evolve: null, mega: null },
+      roundOver: false,
+      soundEnabled: true,
+      autoDemoInterval: null,
+      skirmishInterval: null,
+      countdownTimer: null,
+      wsReconnectTimer: null,
+      ws: null
+    };
+
+    let audioCtx = null;
+
+    function handleCustomAudioUpload(event, slotKey) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const objUrl = URL.createObjectURL(file);
+      state.customAudioUrls[slotKey] = objUrl;
+      const statusId = slotKey === 'evolve' ? 'statusPowerUpSfx' : 'statusUltimateSfx';
+      const el = document.getElementById(statusId);
+      if (el) el.textContent = `Custom: ${file.name}`;
+      playSfx(slotKey);
+    }
+
+    function playSfx(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if ((type === 'evolve' || type === 'mega') && state.customAudioUrls[type]) {
+          const customClip = new Audio(state.customAudioUrls[type]);
+          customClip.volume = 0.95;
+          customClip.play().catch(() => {});
+          return;
+        }
+
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+
+        if (type === 'tap') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.exponentialRampToValueAtTime(85, now + 0.08);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'tier1' || type === 'tier2') {
+          const blast = audioCtx.createOscillator();
+          const blastGain = audioCtx.createGain();
+          blast.type = 'sine';
+          blast.frequency.setValueAtTime(420, now);
+          blast.frequency.exponentialRampToValueAtTime(130, now + 0.14);
+          blastGain.gain.setValueAtTime(0.13, now);
+          blastGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          blast.connect(blastGain);
+          blastGain.connect(audioCtx.destination);
+          blast.start(now);
+          blast.stop(now + 0.14);
+
+          const chime = audioCtx.createOscillator();
+          const chimeGain = audioCtx.createGain();
+          chime.type = 'triangle';
+          chime.frequency.setValueAtTime(type === 'tier2' ? 1175 : 987, now + 0.04);
+          chime.frequency.setValueAtTime(type === 'tier2' ? 1568 : 1318, now + 0.09);
+          chimeGain.gain.setValueAtTime(0.09, now + 0.04);
+          chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          chime.connect(chimeGain);
+          chimeGain.connect(audioCtx.destination);
+          chime.start(now + 0.04);
+          chime.stop(now + 0.22);
+        } else if (type === 'evolve') {
+          const sweep = audioCtx.createOscillator();
+          const sweepGain = audioCtx.createGain();
+          sweep.type = 'sawtooth';
+          sweep.frequency.setValueAtTime(180, now);
+          sweep.frequency.exponentialRampToValueAtTime(880, now + 0.38);
+          sweepGain.gain.setValueAtTime(0.14, now);
+          sweepGain.gain.exponentialRampToValueAtTime(0.001, now + 0.40);
+          sweep.connect(sweepGain);
+          sweepGain.connect(audioCtx.destination);
+          sweep.start(now);
+          sweep.stop(now + 0.40);
+
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const chord = audioCtx.createOscillator();
+            const cGain = audioCtx.createGain();
+            chord.type = 'triangle';
+            chord.frequency.setValueAtTime(freq, now + 0.12 + idx * 0.04);
+            cGain.gain.setValueAtTime(0.08, now + 0.12 + idx * 0.04);
+            cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+            chord.connect(cGain);
+            cGain.connect(audioCtx.destination);
+            chord.start(now + 0.12 + idx * 0.04);
+            chord.stop(now + 0.55);
+          });
+        } else if (type === 'mega') {
+          const sub = audioCtx.createOscillator();
+          const subGain = audioCtx.createGain();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(150, now);
+          sub.frequency.exponentialRampToValueAtTime(34, now + 0.55);
+          subGain.gain.setValueAtTime(0.28, now);
+          subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+          sub.connect(subGain);
+          subGain.connect(audioCtx.destination);
+          sub.start(now);
+          sub.stop(now + 0.58);
+
+          const crackle = audioCtx.createOscillator();
+          const crackleGain = audioCtx.createGain();
+          crackle.type = 'sawtooth';
+          crackle.frequency.setValueAtTime(920, now);
+          crackle.frequency.exponentialRampToValueAtTime(190, now + 0.35);
+          crackleGain.gain.setValueAtTime(0.14, now);
+          crackleGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          crackle.connect(crackleGain);
+          crackleGain.connect(audioCtx.destination);
+          crackle.start(now);
+          crackle.stop(now + 0.36);
+
+          [440, 554.37, 659.25, 880].forEach((freq, i) => {
+            const horn = audioCtx.createOscillator();
+            const hGain = audioCtx.createGain();
+            horn.type = 'square';
+            horn.frequency.setValueAtTime(freq, now + 0.14 + i * 0.05);
+            hGain.gain.setValueAtTime(0.07, now + 0.14 + i * 0.05);
+            hGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+            horn.connect(hGain);
+            hGain.connect(audioCtx.destination);
+            horn.start(now + 0.14 + i * 0.05);
+            horn.stop(now + 0.65);
+          });
+        } else if (type === 'victory') {
+          const gong = audioCtx.createOscillator();
+          const gongGain = audioCtx.createGain();
+          gong.type = 'sine';
+          gong.frequency.setValueAtTime(110, now);
+          gong.frequency.exponentialRampToValueAtTime(55, now + 0.65);
+          gongGain.gain.setValueAtTime(0.22, now);
+          gongGain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+          gong.connect(gongGain);
+          gongGain.connect(audioCtx.destination);
+          gong.start(now);
+          gong.stop(now + 0.68);
+
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const fanfare = audioCtx.createOscillator();
+            const fGain = audioCtx.createGain();
+            fanfare.type = 'triangle';
+            fanfare.frequency.setValueAtTime(freq, now + idx * 0.1);
+            fGain.gain.setValueAtTime(0.11, now + idx * 0.1);
+            fGain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            fanfare.connect(fGain);
+            fGain.connect(audioCtx.destination);
+            fanfare.start(now + idx * 0.1);
+            fanfare.stop(now + 0.72);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('btnSound').textContent = state.soundEnabled ? '🔊' : '🔇';
+    }
+
+    function getSupporterAvatarUrl(username, customUrl) {
+      if (customUrl && customUrl.startsWith('http')) {
+        state.viewerAvatarMemory[username] = customUrl;
+        return customUrl;
+      }
+      if (state.viewerAvatarMemory[username]) {
+        return state.viewerAvatarMemory[username];
+      }
+      const colors = ['#f97316', '#ef4444', '#8b5cf6', '#0ea5e9', '#10b981', '#eab308', '#ec4899'];
+      let hash = 0;
+      for (let i = 0; i < username.length; i++) {
+        hash = username.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const bg = colors[Math.abs(hash) % colors.length];
+      const initials = (username.replace(/[^a-zA-Z0-9]/g, '').slice(0, 2) || 'VIP').toUpperCase();
+      const svgAvatar = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+        <rect width="96" height="96" rx="48" fill="${bg}"/>
+        <circle cx="48" cy="36" r="16" fill="#ffffff" fill-opacity="0.9"/>
+        <path d="M22 84 C22 64, 74 64, 74 84" fill="#ffffff" fill-opacity="0.9"/>
+        <text x="48" y="55" font-family="Arial,sans-serif" font-weight="bold" font-size="22" fill="#0f172a" text-anchor="middle">${initials}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svgAvatar);
+    }
+
+    function showPowerUpSupporterSpotlight(side, username, giftLabel, newStage, modeName, mult, avatarUrl) {
+      const overlay = document.getElementById('supporterSpotlightOverlay');
+      const card = document.getElementById('supporterSpotlightCard');
+      const imgEl = document.getElementById('spotlightAvatarImg');
+      const badgeEl = document.getElementById('spotlightGiftBadge');
+      const userEl = document.getElementById('spotlightUsername');
+      const giftEl = document.getElementById('spotlightGiftLabel');
+      const stageEl = document.getElementById('spotlightStageCallout');
+
+      const firstChar = Array.from(giftLabel.trim())[0] || '⚡';
+      badgeEl.textContent = /[\u{1F300}-\u{1FAFF}]/u.test(firstChar) ? firstChar : '⚡';
+      imgEl.src = getSupporterAvatarUrl(username, avatarUrl);
+      imgEl.onerror = () => {
+        imgEl.src = getSupporterAvatarUrl(username, null);
+      };
+
+      userEl.textContent = `@${username}`;
+      giftEl.textContent = `Mengirim ${giftLabel} (${config[side].name})`;
+      stageEl.textContent = `⚡ NAIK KE STAGE ${newStage}: ${modeName.toUpperCase()} (${mult.toFixed(1)}X)!`;
+
+      const sideColor = side === 'left' ? config.left.auraColor : config.right.auraColor;
+      card.style.borderColor = sideColor;
+      card.style.boxShadow = `0 12px 32px ${sideColor}99`;
+
+      overlay.classList.remove('hidden', 'supporter-spotlight-anim');
+      void overlay.offsetWidth;
+      overlay.classList.add('supporter-spotlight-anim');
+
+      clearTimeout(overlay._hideTimer);
+      overlay._hideTimer = setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 2200);
+    }
+
+    /* ==========================================================================
+       5. ARENA UI RENDERING & COMBAT EFFECTS
+       ========================================================================== */
+    let lastRenderedStageKey = { left: '', right: '' };
+
+    function renderArenaUI() {
+      document.documentElement.style.setProperty('--left-color', config.left.auraColor);
+      document.documentElement.style.setProperty('--right-color', config.right.auraColor);
+
+      const curRound = tournament.rounds[tournament.currentRoundIdx];
+      document.getElementById('tourneyRoundLabel').textContent = ROUND_NAMES[tournament.currentRoundIdx];
+      document.getElementById('tourneyMatchLabel').textContent = `LAGA ${tournament.currentMatchIdx + 1} / ${curRound.length}`;
+
+      document.getElementById('leftAnimeTag').textContent = config.left.anime;
+      document.getElementById('leftNameHud').textContent = config.left.name;
+      document.getElementById('rightAnimeTag').textContent = config.right.anime;
+      document.getElementById('rightNameHud').textContent = config.right.name;
+
+      document.getElementById('leftKeywordBadge').textContent = `💬 "${config.left.keywords.slice(0, 2).join('" / "')}" (+${config.tapDmg})`;
+      document.getElementById('rightKeywordBadge').textContent = `💬 "${config.right.keywords.slice(0, 2).join('" / "')}" (+${config.tapDmg})`;
+
+      document.getElementById('megaGiftNamesLabel').textContent = config.megaGifts.slice(0, 2).map(s => s.toUpperCase()).join(' / ');
+      document.getElementById('megaGiftDmgLabel').textContent = config.megaDmg;
+
+      const renderGiftLegend = (sideKey, gifts, elId) => {
+        const mockSender = sideKey === 'left' ? 'Sultan_Kiri' : 'Sultan_Kanan';
+        document.getElementById(elId).innerHTML = gifts.map((g, idx) => `
+          <button type="button" onclick="executeAttack('${sideKey}', ${g.dmg}, '${g.icon} ${g.label}', '${g.stageUp > 0 ? 'evolve' : 'tier' + (idx + 1)}', ${g.stageUp}, '${mockSender}')" class="w-full flex items-center justify-between px-1.5 py-0.5 rounded active:scale-95 transition cursor-pointer ${g.stageUp > 0 ? 'bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/55 text-amber-200 font-bold' : 'bg-slate-900/90 hover:bg-slate-800 text-slate-200'}">
+            <span class="truncate max-w-[95px]">${g.icon} ${g.label}</span>
+            <span class="font-arcade font-bold ${g.stageUp > 0 ? 'text-amber-300' : 'text-slate-300'}">${g.stageUp > 0 ? '⚡+1 MODE' : '-' + g.dmg}</span>
+          </button>
+        `).join('');
+      };
+      renderGiftLegend('left', config.left.gifts, 'leftGiftLegend');
+      renderGiftLegend('right', config.right.gifts, 'rightGiftLegend');
+
+      const lg1 = config.left.gifts[0];
+      const lg3 = config.left.gifts[2];
+      const rg1 = config.right.gifts[0];
+      const rg3 = config.right.gifts[2];
+
+      const simGrid = document.getElementById('simButtonsGrid');
+      simGrid.innerHTML = `
+        <div class="flex flex-col gap-1">
+          <button type="button" onclick="executeAttack('left', ${config.tapDmg}, '👊 Komen/Tap', 'tap', 0, 'Fans_Kiri')" class="w-full py-1 px-2 rounded bg-slate-800 hover:bg-slate-700 active:scale-95 text-[10px] font-semibold flex justify-between items-center border border-slate-700/60 cursor-pointer">
+            <span>👊 Komen/Tap</span>
+            <span class="text-amber-400 font-arcade font-bold">+${config.tapDmg}</span>
+          </button>
+          <button type="button" onclick="executeAttack('left', ${lg1.dmg}, '${lg1.icon} ${lg1.label}', 'tier1', 0, 'Sultan_Kiri')" class="w-full py-1 px-2 rounded bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-[10px] flex justify-between items-center border border-slate-700/60 text-slate-200 cursor-pointer">
+            <span class="truncate">${lg1.icon} ${lg1.label}</span>
+            <span class="text-amber-300 font-arcade font-bold">+${lg1.dmg}</span>
+          </button>
+          <button type="button" onclick="executeAttack('left', ${lg3.dmg}, '${lg3.icon} ${lg3.label}', 'evolve', 1, 'Sultan_PowerUp')" class="w-full py-1 px-2 rounded bg-amber-600/40 hover:bg-amber-600/60 border-amber-400/60 text-amber-100 font-bold active:scale-95 text-[10px] flex justify-between items-center border cursor-pointer">
+            <span class="truncate">⚡ ${lg3.label} (+1)</span>
+            <span class="text-yellow-300 font-arcade font-bold">STAGE ↑</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-1">
+          <button type="button" onclick="executeAttack('right', ${config.tapDmg}, '👊 Komen/Tap', 'tap', 0, 'Fans_Kanan')" class="w-full py-1 px-2 rounded bg-slate-800 hover:bg-slate-700 active:scale-95 text-[10px] font-semibold flex justify-between items-center border border-slate-700/60 cursor-pointer">
+            <span>👊 Komen/Tap</span>
+            <span class="text-rose-400 font-arcade font-bold">+${config.tapDmg}</span>
+          </button>
+          <button type="button" onclick="executeAttack('right', ${rg1.dmg}, '${rg1.icon} ${rg1.label}', 'tier1', 0, 'Sultan_Kanan')" class="w-full py-1 px-2 rounded bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-[10px] flex justify-between items-center border border-slate-700/60 text-slate-200 cursor-pointer">
+            <span class="truncate">${rg1.icon} ${rg1.label}</span>
+            <span class="text-rose-300 font-arcade font-bold">+${rg1.dmg}</span>
+          </button>
+          <button type="button" onclick="executeAttack('right', ${rg3.dmg}, '${rg3.icon} ${rg3.label}', 'evolve', 1, 'Sultan_PowerUp')" class="w-full py-1 px-2 rounded bg-rose-600/40 hover:bg-rose-600/60 border-rose-400/60 text-rose-100 font-bold active:scale-95 text-[10px] flex justify-between items-center border cursor-pointer">
+            <span class="truncate">⚡ ${rg3.label} (+1)</span>
+            <span class="text-yellow-300 font-arcade font-bold">STAGE ↑</span>
+          </button>
+        </div>
+      `;
+
+      updateStageAndHpVisuals();
+      updateLeaderboards();
+    }
+
+    function updateStageAndHpVisuals() {
+      const leftPct = Math.max(0, Math.min(100, (state.leftHp / config.maxHp) * 100));
+      const rightPct = Math.max(0, Math.min(100, (state.rightHp / config.maxHp) * 100));
+
+      const leftBar = document.getElementById('leftHpBar');
+      const rightBar = document.getElementById('rightHpBar');
+
+      leftBar.style.width = `${leftPct}%`;
+      leftBar.style.background = `linear-gradient(90deg, ${config.left.auraColor}, #fbbf24)`;
+      document.getElementById('leftHpTrail').style.width = `${leftPct}%`;
+
+      rightBar.style.width = `${rightPct}%`;
+      rightBar.style.background = `linear-gradient(270deg, ${config.right.auraColor}, #fbbf24)`;
+      document.getElementById('rightHpTrail').style.width = `${rightPct}%`;
+
+      document.getElementById('leftHpText').textContent = Math.ceil(state.leftHp);
+      document.getElementById('rightHpText').textContent = Math.ceil(state.rightHp);
+
+      const leftMult = STAGE_MULTIPLIERS[state.leftStage - 1];
+      const rightMult = STAGE_MULTIPLIERS[state.rightStage - 1];
+      document.getElementById('leftMultHud').textContent = `${leftMult.toFixed(1)}x DMG`;
+      document.getElementById('rightMultHud').textContent = `${rightMult.toFixed(1)}x DMG`;
+
+      document.getElementById('leftStageDots').innerHTML = [1, 2, 3, 4, 5, 6].map(n => `
+        <span class="w-2.5 h-2 rounded-sm transition-all ${n <= state.leftStage ? (n === 6 ? 'bg-red-500 shadow-[0_0_6px_#ef4444]' : 'bg-amber-400 shadow-[0_0_5px_#fbbf24]') : 'bg-slate-800 border border-slate-700'}"></span>
+      `).join('');
+
+      document.getElementById('rightStageDots').innerHTML = [1, 2, 3, 4, 5, 6].map(n => `
+        <span class="w-2.5 h-2 rounded-sm transition-all ${n <= state.rightStage ? (n === 6 ? 'bg-red-500 shadow-[0_0_6px_#ef4444]' : 'bg-rose-400 shadow-[0_0_5px_#fb7185]') : 'bg-slate-800 border border-slate-700'}"></span>
+      `).join('');
+
+      const leftModeName = config.left.stages[state.leftStage - 1] || `Mode ${state.leftStage}`;
+      const rightModeName = config.right.stages[state.rightStage - 1] || `Mode ${state.rightStage}`;
+      document.getElementById('leftModeBadge').textContent = `STAGE ${state.leftStage}: ${leftModeName.toUpperCase()}`;
+      document.getElementById('rightModeBadge').textContent = `STAGE ${state.rightStage}: ${rightModeName.toUpperCase()}`;
+
+      document.getElementById('leftAvatarBox').style.setProperty('--stage-scale', STAGE_SCALES[state.leftStage - 1]);
+      document.getElementById('rightAvatarBox').style.setProperty('--stage-scale', STAGE_SCALES[state.rightStage - 1]);
+
+      document.getElementById('leftAuraRing').classList.toggle('hidden', state.leftStage < 3);
+      document.getElementById('rightAuraRing').classList.toggle('hidden', state.rightStage < 3);
+
+      const leftKey = `${config.left.fighter.id}_${state.leftStage}`;
+      if (lastRenderedStageKey.left !== leftKey) {
+        document.getElementById('leftChibiSvgHolder').innerHTML = buildCharacterStageSVG(config.left.fighter, state.leftStage);
+        lastRenderedStageKey.left = leftKey;
+      }
+
+      const rightKey = `${config.right.fighter.id}_${state.rightStage}`;
+      if (lastRenderedStageKey.right !== rightKey) {
+        document.getElementById('rightChibiSvgHolder').innerHTML = buildCharacterStageSVG(config.right.fighter, state.rightStage);
+        lastRenderedStageKey.right = rightKey;
+      }
+    }
+
+    function triggerImpactFrameFlash() {
+      const flash = document.getElementById('impactFlashOverlay');
+      flash.classList.remove('hidden', 'impact-flash');
+      void flash.offsetWidth;
+      flash.classList.add('impact-flash');
+      clearTimeout(flash._timer);
+      flash._timer = setTimeout(() => flash.classList.add('hidden'), 380);
+    }
+
+    function spawnBakuHantamFx(attackerSide, dmg, sfxType, currentStage, isMegaClash = false) {
+      const fxLayer = document.getElementById('fxLayer');
+      const stage = document.getElementById('arenaStage');
+      const attackerBox = document.getElementById(attackerSide === 'left' ? 'leftAvatarBox' : 'rightAvatarBox');
+      const defenderBox = document.getElementById(attackerSide === 'left' ? 'rightAvatarBox' : 'leftAvatarBox');
+
+      const highStageClash = isMegaClash || (currentStage >= 5 && sfxType !== 'tap');
+
+      if (highStageClash) {
+        attackerBox.classList.remove('anim-dash-left', 'anim-dash-right', 'anim-slam-left', 'anim-slam-right', 'anim-skirmish-left', 'anim-skirmish-right');
+        defenderBox.classList.remove('anim-dash-left', 'anim-dash-right', 'anim-slam-left', 'anim-slam-right', 'anim-skirmish-left', 'anim-skirmish-right');
+        void attackerBox.offsetWidth;
+        attackerBox.classList.add(attackerSide === 'left' ? 'anim-slam-left' : 'anim-slam-right');
+        defenderBox.classList.add(attackerSide === 'left' ? 'anim-dash-right' : 'anim-dash-left');
+        triggerImpactFrameFlash();
+        setTimeout(() => {
+          attackerBox.classList.remove('anim-slam-left', 'anim-slam-right');
+          defenderBox.classList.remove('anim-dash-left', 'anim-dash-right');
+        }, 490);
+      } else {
+        const useSlam = sfxType === 'tier2' || sfxType === 'evolve';
+        const atkClass = useSlam
+          ? (attackerSide === 'left' ? 'anim-slam-left' : 'anim-slam-right')
+          : (attackerSide === 'left' ? 'anim-dash-left' : 'anim-dash-right');
+        attackerBox.classList.remove('anim-dash-left', 'anim-dash-right', 'anim-slam-left', 'anim-slam-right', 'anim-skirmish-left', 'anim-skirmish-right');
+        void attackerBox.offsetWidth;
+        attackerBox.classList.add(atkClass);
+        setTimeout(() => attackerBox.classList.remove(atkClass), 490);
+      }
+
+      if (sfxType !== 'tap') {
+        const proj = document.createElement('div');
+        proj.className = `absolute top-1/3 text-2xl sm:text-3xl font-arcade font-extrabold pointer-events-none ${attackerSide === 'left' ? 'proj-left' : 'proj-right'}`;
+        proj.textContent = config[attackerSide].fighter.proj || '🔥';
+        fxLayer.appendChild(proj);
+        setTimeout(() => proj.remove(), 350);
+      }
+
+      setTimeout(() => {
+        const sparkWords = highStageClash
+          ? ['ULTIMATE CLASH!!']
+          : (sfxType === 'tap' ? ['POW!', 'BAK!', 'DUAR!', 'WHAM!'] : ['BOOM!', 'JUTSU!!', 'KRAAK!']);
+        const word = sparkWords[Math.floor(Math.random() * sparkWords.length)];
+        const sparkEl = document.createElement('div');
+        sparkEl.style.left = highStageClash ? '50%' : (attackerSide === 'left' ? '66%' : '34%');
+        sparkEl.style.top = '32%';
+        sparkEl.className = `comic-spark absolute font-arcade italic font-extrabold pointer-events-none px-2 py-0.5 rounded bg-amber-400 text-slate-950 border-2 border-white shadow-lg ${highStageClash ? 'text-base' : 'text-xs'}`;
+        sparkEl.textContent = word;
+        fxLayer.appendChild(sparkEl);
+        setTimeout(() => sparkEl.remove(), 580);
+
+        const recoilClass = attackerSide === 'left' ? 'anim-recoil-right' : 'anim-recoil-left';
+        defenderBox.classList.remove(recoilClass);
+        void defenderBox.offsetWidth;
+        defenderBox.classList.add(recoilClass);
+        setTimeout(() => defenderBox.classList.remove(recoilClass), 380);
+
+        if (sfxType === 'evolve' || sfxType === 'mega' || currentStage >= 4) {
+          stage.classList.remove('screen-shake');
+          void stage.offsetWidth;
+          stage.classList.add('screen-shake');
+        }
+
+        const mult = STAGE_MULTIPLIERS[currentStage - 1];
+        const dmgEl = document.createElement('div');
+        const targetX = attackerSide === 'left' ? '74%' : '26%';
+        const randOffset = (Math.random() - 0.5) * 24;
+        dmgEl.style.left = `calc(${targetX} + ${randOffset}px)`;
+        dmgEl.style.top = '28%';
+        dmgEl.className = `dmg-popup absolute font-arcade font-extrabold pointer-events-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] ${
+          (sfxType === 'evolve' || sfxType === 'mega') ? 'text-2xl text-amber-300' : (currentStage > 1 ? 'text-xl text-yellow-300' : 'text-lg text-white')
+        }`;
+        dmgEl.textContent = `-${dmg}${currentStage > 1 ? ` (${mult.toFixed(1)}X)` : ''}`;
+        fxLayer.appendChild(dmgEl);
+        setTimeout(() => dmgEl.remove(), 1050);
+      }, 160);
+    }
+
+    function startContinuousSkirmishLoop() {
+      if (state.skirmishInterval) clearInterval(state.skirmishInterval);
+      state.skirmishInterval = setInterval(() => {
+        if (state.roundOver) return;
+        const leftBox = document.getElementById('leftAvatarBox');
+        const rightBox = document.getElementById('rightAvatarBox');
+        if (!leftBox || !rightBox) return;
+
+        if (leftBox.classList.contains('anim-dash-left') || rightBox.classList.contains('anim-dash-right')) return;
+
+        leftBox.classList.remove('anim-skirmish-left');
+        rightBox.classList.remove('anim-skirmish-right');
+        void leftBox.offsetWidth;
+        leftBox.classList.add('anim-skirmish-left');
+        rightBox.classList.add('anim-skirmish-right');
+
+        setTimeout(() => {
+          const fxLayer = document.getElementById('fxLayer');
+          if (!fxLayer) return;
+          const spark = document.createElement('div');
+          const clashTexts = ['CLANG!', 'TRANG!', 'BAMM!', 'DUK!'];
+          spark.style.left = '50%';
+          spark.style.top = '34%';
+          spark.className = 'comic-spark absolute font-arcade italic font-extrabold pointer-events-none px-1.5 py-0.5 rounded bg-slate-900/90 text-amber-300 border border-amber-400/70 text-[10px] shadow';
+          spark.textContent = clashTexts[Math.floor(Math.random() * clashTexts.length)];
+          fxLayer.appendChild(spark);
+          setTimeout(() => spark.remove(), 520);
+        }, 190);
+
+        setTimeout(() => {
+          leftBox.classList.remove('anim-skirmish-left');
+          rightBox.classList.remove('anim-skirmish-right');
+        }, 460);
+      }, 2400);
+    }
+
+    function updateLeaderboards() {
+      const renderList = (supportersMap, elementId) => {
+        const el = document.getElementById(elementId);
+        const sorted = Object.entries(supportersMap).sort((a, b) => b[1] - a[1]).slice(0, 3);
+        if (sorted.length === 0) {
+          el.innerHTML = `<li class="text-slate-500 italic text-[9px]">Belum ada penyumbang</li>`;
+          return;
+        }
+        const medals = ['🥇', '🥈', '🥉'];
+        el.innerHTML = sorted.map(([user, pts], idx) => `
+          <li class="flex items-center justify-between bg-slate-950/60 px-1.5 py-0.5 rounded">
+            <span class="truncate max-w-[90px] text-slate-200 font-medium">${medals[idx]} ${user}</span>
+            <span class="font-arcade font-bold text-amber-400 text-[9px]">${pts}</span>
+          </li>
+        `).join('');
+      };
+      renderList(state.leftSupporters, 'leftLeaderboard');
+      renderList(state.rightSupporters, 'rightLeaderboard');
+    }
+
+    /* ==========================================================================
+       6. CORE BATTLE EXECUTION & VICTORY ADVANCEMENT
+       ========================================================================== */
+    function executeAttack(side, baseDmg, actionLabel, sfxType, stageIncrement = 0, username = 'Penonton', isMegaClash = false, avatarUrl = null) {
+      if (state.roundOver) return;
+
+      state.viewerSideMemory[username] = side;
+      if (avatarUrl) state.viewerAvatarMemory[username] = avatarUrl;
+      let evolved = false;
+
+      if (stageIncrement > 0) {
+        if (side === 'left' && state.leftStage < 6) {
+          state.leftStage = Math.min(6, state.leftStage + stageIncrement);
+          evolved = true;
+        } else if (side === 'right' && state.rightStage < 6) {
+          state.rightStage = Math.min(6, state.rightStage + stageIncrement);
+          evolved = true;
+        }
+      }
+
+      const activeStage = side === 'left' ? state.leftStage : state.rightStage;
+      const mult = STAGE_MULTIPLIERS[activeStage - 1];
+      const finalDmg = Math.round(baseDmg * mult);
+
+      if (evolved) {
+        const avatarBox = document.getElementById(side === 'left' ? 'leftAvatarBox' : 'rightAvatarBox');
+        avatarBox.classList.remove('anim-evolve');
+        void avatarBox.offsetWidth;
+        avatarBox.classList.add('anim-evolve');
+        setTimeout(() => avatarBox.classList.remove('anim-evolve'), 680);
+
+        const modeName = config[side].stages[activeStage - 1];
+        showPowerUpSupporterSpotlight(side, username, actionLabel, activeStage, modeName, mult, avatarUrl);
+      } else if (stageIncrement > 0) {
+        const modeName = config[side].stages[activeStage - 1];
+        showPowerUpSupporterSpotlight(side, username, actionLabel, activeStage, `MAX ${modeName}`, mult, avatarUrl);
+      }
+
+      if (side === 'left') {
+        state.rightHp = Math.max(0, state.rightHp - finalDmg);
+        state.leftSupporters[username] = (state.leftSupporters[username] || 0) + finalDmg;
+      } else {
+        state.leftHp = Math.max(0, state.leftHp - finalDmg);
+        state.rightSupporters[username] = (state.rightSupporters[username] || 0) + finalDmg;
+      }
+
+      const resolvedFx = isMegaClash ? 'mega' : (evolved ? 'evolve' : sfxType);
+      playSfx(resolvedFx);
+      spawnBakuHantamFx(side, finalDmg, resolvedFx, activeStage, isMegaClash);
+      updateStageAndHpVisuals();
+      updateLeaderboards();
+
+      const targetName = side === 'left' ? config.left.name : config.right.name;
+      const modeLabel = config[side].stages[activeStage - 1];
+      document.getElementById('liveActionFeed').innerHTML = evolved
+        ? `⚡ <b class="text-amber-300">@${username}</b> menaikkan ke <b class="text-yellow-300">${modeLabel}</b> (<span class="text-rose-400 font-bold">-${finalDmg}</span>)!`
+        : `<b class="text-amber-300">@${username}</b> (${actionLabel}) → <b class="text-white">${targetName}</b> <span class="text-rose-400 font-bold">-${finalDmg}</span>`;
+
+      if (state.leftHp <= 0 || state.rightHp <= 0) {
+        const winnerSide = state.rightHp <= 0 ? 'left' : 'right';
+        handleVictory(winnerSide);
+      }
+    }
+
+    function triggerUltimateClashSim() {
+      const side = Math.random() < 0.5 ? 'left' : 'right';
+      const giftName = side === 'left' ? '👑 Topi 99 Koin (ULTIMATE)' : '🧸 Beruang Mishka 100 Koin (ULTIMATE)';
+      executeAttack(side, config.megaDmg, giftName, 'mega', 2, 'Sultan_99Koin', true);
+    }
+
+    function instantKoSim() {
+      const side = Math.random() < 0.5 ? 'left' : 'right';
+      executeAttack(side, config.maxHp * 2, '💀 Finisher K.O.', 'mega', 1, 'Sultan_Finisher', true);
+    }
+
+    function handleVictory(winnerSide) {
+      state.roundOver = true;
+      playSfx('victory');
+
+      const loserSide = winnerSide === 'left' ? 'right' : 'left';
+      const winnerFighter = config[winnerSide].fighter;
+      const loserFighter = config[loserSide].fighter;
+      recordMatchResultInBracket(winnerFighter, loserFighter);
+
+      const finalStageNum = winnerSide === 'left' ? state.leftStage : state.rightStage;
+      const finalStageName = config[winnerSide].stages[finalStageNum - 1];
+      const supporters = winnerSide === 'left' ? state.leftSupporters : state.rightSupporters;
+      const topEntry = Object.entries(supporters).sort((a, b) => b[1] - a[1])[0];
+
+      const isGrandChamp = Boolean(tournament.champion);
+      document.getElementById('victoryTrophyEmoji').textContent = isGrandChamp ? '👑' : '🏆';
+      document.getElementById('victoryHeadline').textContent = isGrandChamp
+        ? 'JUARA TURNAMEN GUGUR 36 SHONEN!'
+        : 'PEMENANG MELAJU KE BABAK BERIKUTNYA!';
+      document.getElementById('winnerNameText').textContent = winnerFighter.name;
+      document.getElementById('winnerAnimeOrigin').textContent = winnerFighter.anime;
+      document.getElementById('winnerFinalStageText').textContent = `Mencapai Stage ${finalStageNum}: ${finalStageName}!`;
+      document.getElementById('eliminatedLoserBadge').textContent = `❌ ${loserFighter.name.toUpperCase()} GUGUR & TERSINGKIR!`;
+      document.getElementById('winnerMvpName').textContent = topEntry
+        ? `@${topEntry[0]} (${topEntry[1]} DMG)`
+        : 'Semua Penonton!';
+
+      document.getElementById('nextMatchPreviewText').textContent = getNextMatchPreview();
+      document.getElementById('btnAdvanceTournament').textContent = isGrandChamp
+        ? '🎲 Turnamen 36 Baru'
+        : '▶ Laga Berikutnya';
+
+      document.getElementById('victoryOverlay').classList.remove('hidden');
+
+      const autoAdvanceEnabled = document.getElementById('chkAutoAdvance').checked;
+      const autoNextLine = document.getElementById('autoNextLine');
+      clearInterval(state.countdownTimer);
+
+      if (autoAdvanceEnabled) {
+        autoNextLine.classList.remove('hidden');
+        let sec = 6;
+        document.getElementById('nextRoundCountdown').textContent = sec;
+        state.countdownTimer = setInterval(() => {
+          sec--;
+          document.getElementById('nextRoundCountdown').textContent = sec;
+          if (sec <= 0) {
+            clearInterval(state.countdownTimer);
+            advanceTournamentMatch();
+          }
+        }, 1000);
+      } else {
+        autoNextLine.classList.add('hidden');
+      }
+    }
+
+    function resetRound(clearSupporters = false) {
+      clearInterval(state.countdownTimer);
+      state.leftHp = config.maxHp;
+      state.rightHp = config.maxHp;
+      state.leftStage = 1;
+      state.rightStage = 1;
+      state.roundOver = false;
+
+      if (clearSupporters) {
+        state.leftSupporters = {};
+        state.rightSupporters = {};
+      }
+
+      const autoRotateChk = document.getElementById('chkAutoRotateBg');
+      if (autoRotateChk && autoRotateChk.checked) {
+        const matchIndexTotal = tournament.currentRoundIdx * 10 + tournament.currentMatchIdx;
+        applyArenaBackground(matchIndexTotal);
+      }
+
+      document.getElementById('victoryOverlay').classList.add('hidden');
+      document.getElementById('liveActionFeed').textContent = `${config.left.name} VS ${config.right.name}! Kirim gift untuk naik mode!`;
+      renderArenaUI();
+    }
+
+    /* ==========================================================================
+       7. TOURNAMENT BRACKET MODAL
+       ========================================================================== */
+    function openBracketModal() {
+      tournament.viewingBracketRoundIdx = tournament.currentRoundIdx;
+      renderBracketModal();
+      document.getElementById('bracketModal').classList.remove('hidden');
+    }
+
+    function closeBracketModal() {
+      document.getElementById('bracketModal').classList.add('hidden');
+    }
+
+    function selectBracketRoundTab(idx) {
+      tournament.viewingBracketRoundIdx = idx;
+      renderBracketModal();
+    }
+
+    function jumpToBracketMatch(rIdx, mIdx) {
+      const m = tournament.rounds[rIdx][mIdx];
+      if (!m.p1 || !m.p2) return;
+      tournament.currentRoundIdx = rIdx;
+      tournament.currentMatchIdx = mIdx;
+      closeBracketModal();
+      loadCurrentMatchToArena();
+    }
+
+    function renderBracketModal() {
+      const curR = tournament.viewingBracketRoundIdx;
+      const aliveCount = 36 - tournament.eliminatedIds.length;
+      document.getElementById('bracketSummarySubtitle').textContent =
+        `${ROUND_NAMES[tournament.currentRoundIdx]} • Tersisa ${aliveCount} Petarung`;
+
+      document.getElementById('elimCountLabel').textContent = tournament.eliminatedIds.length;
+      document.getElementById('aliveFooterCount').textContent = aliveCount;
+      const elimNames = tournament.eliminatedIds
+        .map(id => SHONEN_36_ROSTER.find(f => f.id === id)?.name)
+        .filter(Boolean);
+      document.getElementById('elimNamesList').textContent = elimNames.length > 0
+        ? elimNames.join(' • ')
+        : 'Belum ada yang gugur';
+
+      const tabsEl = document.getElementById('bracketRoundTabs');
+      tabsEl.innerHTML = ROUND_NAMES.map((_, idx) => {
+        const shortLabels = ["Play-In (4)", "32 Besar (16)", "16 Besar (8)", "8 Besar (4)", "Semi (2)", "Final (1)"];
+        const isActive = idx === curR;
+        const isCurrent = idx === tournament.currentRoundIdx;
+        return `
+          <button type="button" onclick="selectBracketRoundTab(${idx})" class="px-2 py-1 rounded-lg whitespace-nowrap transition cursor-pointer ${
+            isActive
+              ? 'bg-amber-500 text-slate-950 font-extrabold'
+              : (isCurrent ? 'bg-slate-800 text-amber-300 border border-amber-500/40' : 'bg-slate-900 text-slate-400 hover:bg-slate-800')
+          }">
+            ${shortLabels[idx]}
+          </button>
+        `;
+      }).join('');
+
+      const matches = tournament.rounds[curR];
+      const container = document.getElementById('bracketMatchesContainer');
+      container.innerHTML = matches.map((m, idx) => {
+        const isLiveMatch = (curR === tournament.currentRoundIdx && idx === tournament.currentMatchIdx);
+        const p1Name = m.p1 ? m.p1.name : 'Menunggu Pemenang...';
+        const p2Name = m.p2 ? m.p2.name : 'Menunggu Pemenang...';
+        const p1Won = m.winner && m.p1 && m.winner.id === m.p1.id;
+        const p2Won = m.winner && m.p2 && m.winner.id === m.p2.id;
+        const p1Lost = m.loser && m.p1 && m.loser.id === m.p1.id;
+        const p2Lost = m.loser && m.p2 && m.loser.id === m.p2.id;
+
+        return `
+          <div class="rounded-xl p-2.5 border ${
+            isLiveMatch
+              ? 'bg-amber-500/15 border-amber-400 shadow-[0_0_15px_rgba(251,191,36,0.2)]'
+              : 'bg-slate-900/90 border-slate-800'
+          }">
+            <div class="flex items-center justify-between text-[10px] mb-1.5">
+              <span class="font-arcade font-bold ${isLiveMatch ? 'text-amber-300' : 'text-slate-400'}">
+                LAGA ${idx + 1} ${isLiveMatch ? '• 🔥 SEDANG BERTANDING' : (m.winner ? '• ✅ SELESAI' : '')}
+              </span>
+              ${(m.p1 && m.p2 && !isLiveMatch && !m.winner) ? `<button type="button" onclick="jumpToBracketMatch(${curR}, ${idx})" class="px-2 py-0.5 rounded bg-indigo-600/40 hover:bg-indigo-600/70 text-indigo-200 font-bold text-[9px] cursor-pointer">Mainkan Laga Ini</button>` : ''}
+            </div>
+            <div class="grid grid-cols-11 items-center gap-1">
+              <div class="col-span-5 px-2 py-1.5 rounded-lg flex items-center justify-between ${
+                p1Won ? 'bg-emerald-600/25 border border-emerald-500/50 text-emerald-200 font-bold' :
+                (p1Lost ? 'bg-rose-950/60 border border-rose-800/60 text-rose-400 line-through opacity-75' : 'bg-slate-950/80 text-slate-200')
+              }">
+                <span class="truncate text-[10.5px]">${p1Name}</span>
+                ${p1Won ? '<span>👑</span>' : (p1Lost ? '<span class="text-[8.5px] font-extrabold no-underline">GUGUR</span>' : '')}
+              </div>
+              <div class="col-span-1 text-center font-arcade font-bold text-[10px] text-slate-500">VS</div>
+              <div class="col-span-5 px-2 py-1.5 rounded-lg flex items-center justify-between ${
+                p2Won ? 'bg-emerald-600/25 border border-emerald-500/50 text-emerald-200 font-bold' :
+                (p2Lost ? 'bg-rose-950/60 border border-rose-800/60 text-rose-400 line-through opacity-75' : 'bg-slate-950/80 text-slate-200')
+              }">
+                <span class="truncate text-[10.5px]">${p2Name}</span>
+                ${p2Won ? '<span>👑</span>' : (p2Lost ? '<span class="text-[8.5px] font-extrabold no-underline">GUGUR</span>' : '')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       8. SIMULATION DOCK & SETTINGS MODAL
+       ========================================================================== */
+    function toggleSimPanel() {
+      document.getElementById('simPanel').classList.toggle('hidden');
+    }
+
+    function toggleAutoDemo() {
+      const btn = document.getElementById('btnAutoDemo');
+      if (state.autoDemoInterval) {
+        clearInterval(state.autoDemoInterval);
+        state.autoDemoInterval = null;
+        btn.textContent = '▶ Auto';
+        btn.classList.remove('bg-rose-600/40', 'text-rose-200');
+      } else {
+        const mockUsers = ['Andi_Gaming', 'Siti_Rose', 'Budi_Sultan', 'Rina_Chan', 'Deni_Pro', 'Maya_99'];
+        state.autoDemoInterval = setInterval(() => {
+          if (state.roundOver) return;
+          const side = Math.random() < 0.5 ? 'left' : 'right';
+          const user = mockUsers[Math.floor(Math.random() * mockUsers.length)];
+          const roll = Math.random();
+          if (roll < 0.42) {
+            executeAttack(side, config.tapDmg, '👊 Baku Hantam', 'tap', 0, user);
+          } else if (roll < 0.72) {
+            const g = config[side].gifts[0];
+            executeAttack(side, g.dmg, `${g.icon} ${g.label}`, 'tier1', 0, user);
+          } else {
+            const g = config[side].gifts[2];
+            executeAttack(side, g.dmg, `${g.icon} ${g.label}`, 'evolve', 1, user);
+          }
+        }, 720);
+        btn.textContent = '⏹ Stop';
+        btn.classList.add('bg-rose-600/40', 'text-rose-200');
+      }
+    }
+
+    function openSetupModal() {
+      const bgGrid = document.getElementById('bgSelectorGrid');
+      if (bgGrid) {
+        bgGrid.innerHTML = ARENA_BACKGROUNDS.map((bg, i) => `
+          <button type="button" onclick="applyArenaBackground(${i}); openSetupModal();" class="p-2 rounded-lg border text-left transition cursor-pointer ${
+            activeBgIndex === i
+              ? 'bg-sky-500/25 border-sky-400 text-white font-extrabold'
+              : 'bg-slate-950 border-slate-700 text-slate-300 hover:bg-slate-800'
+          }">
+            <div class="text-[10.5px] truncate">${bg.badgeLabel}</div>
+          </button>
+        `).join('');
+      }
+
+      const optionsHtml = SHONEN_36_ROSTER.map(f => {
+        const isElim = tournament.eliminatedIds.includes(f.id);
+        return `<option value="${f.id}">${f.id}. ${f.name} (${f.anime})${isElim ? ' [GUGUR]' : ''}</option>`;
+      }).join('');
+      const selL = document.getElementById('selectManualLeftFighter');
+      const selR = document.getElementById('selectManualRightFighter');
+      selL.innerHTML = optionsHtml;
+      selR.innerHTML = optionsHtml;
+      selL.value = config.left.fighter.id;
+      selR.value = config.right.fighter.id;
+
+      document.getElementById('cfgMaxHp').value = config.maxHp;
+      document.getElementById('cfgTapDmg').value = config.tapDmg;
+      document.getElementById('cfgMegaGifts').value = config.megaGifts.join(', ');
+      document.getElementById('cfgMegaDmg').value = config.megaDmg;
+
+      document.getElementById('cfgLeftGift1Name').value = config.left.gifts[0].matches.join(', ');
+      document.getElementById('cfgLeftGift1Dmg').value = config.left.gifts[0].dmg;
+      document.getElementById('cfgLeftGift2Name').value = config.left.gifts[1].matches.join(', ');
+      document.getElementById('cfgLeftGift2Dmg').value = config.left.gifts[1].dmg;
+      document.getElementById('cfgLeftGift3Name').value = config.left.gifts[2].matches.join(', ');
+      document.getElementById('cfgLeftGift3Dmg').value = config.left.gifts[2].dmg;
+
+      document.getElementById('cfgRightGift1Name').value = config.right.gifts[0].matches.join(', ');
+      document.getElementById('cfgRightGift1Dmg').value = config.right.gifts[0].dmg;
+      document.getElementById('cfgRightGift2Name').value = config.right.gifts[1].matches.join(', ');
+      document.getElementById('cfgRightGift2Dmg').value = config.right.gifts[1].dmg;
+      document.getElementById('cfgRightGift3Name').value = config.right.gifts[2].matches.join(', ');
+      document.getElementById('cfgRightGift3Dmg').value = config.right.gifts[2].dmg;
+
+      document.getElementById('setupModal').classList.remove('hidden');
+    }
+
+    function closeSetupModal() {
+      document.getElementById('setupModal').classList.add('hidden');
+    }
+
+    function parseGiftField(inputId, dmgId, icon, stageUp) {
+      const raw = document.getElementById(inputId).value.split(',').map(s => s.trim()).filter(Boolean);
+      const label = raw.length > 0 ? raw.slice(0, 2).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' / ') : 'Custom Gift';
+      const matches = raw.map(s => s.toLowerCase());
+      const dmg = Math.max(1, parseInt(document.getElementById(dmgId).value, 10) || 50);
+      return { icon, label, matches, dmg, stageUp };
+    }
+
+    function applySetupChanges() {
+      const leftId = parseInt(document.getElementById('selectManualLeftFighter').value, 10);
+      const rightId = parseInt(document.getElementById('selectManualRightFighter').value, 10);
+      const leftF = SHONEN_36_ROSTER.find(f => f.id === leftId) || SHONEN_36_ROSTER[0];
+      const rightF = SHONEN_36_ROSTER.find(f => f.id === rightId) || SHONEN_36_ROSTER[1];
+
+      config.maxHp = Math.max(200, parseInt(document.getElementById('cfgMaxHp').value, 10) || 3000);
+      config.tapDmg = Math.max(1, parseInt(document.getElementById('cfgTapDmg').value, 10) || 10);
+      config.megaGifts = document.getElementById('cfgMegaGifts').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+      config.megaDmg = Math.max(50, parseInt(document.getElementById('cfgMegaDmg').value, 10) || 800);
+
+      config.left.fighter = leftF;
+      config.left.name = leftF.name;
+      config.left.anime = leftF.anime;
+      config.left.keywords = ["1", ...leftF.keywords];
+      config.left.auraColor = leftF.auraColor;
+      config.left.stages = leftF.stages;
+      config.left.gifts = [
+        parseGiftField('cfgLeftGift1Name', 'cfgLeftGift1Dmg', '🌹', 0),
+        parseGiftField('cfgLeftGift2Name', 'cfgLeftGift2Dmg', '🫰', 0),
+        parseGiftField('cfgLeftGift3Name', 'cfgLeftGift3Dmg', '🍩', 1)
+      ];
+
+      config.right.fighter = rightF;
+      config.right.name = rightF.name;
+      config.right.anime = rightF.anime;
+      config.right.keywords = ["2", ...rightF.keywords];
+      config.right.auraColor = rightF.auraColor;
+      config.right.stages = rightF.stages;
+      config.right.gifts = [
+        parseGiftField('cfgRightGift1Name', 'cfgRightGift1Dmg', '🎵', 0),
+        parseGiftField('cfgRightGift2Name', 'cfgRightGift2Dmg', '🐼', 0),
+        parseGiftField('cfgRightGift3Name', 'cfgRightGift3Dmg', '💐', 1)
+      ];
+
+      const curM = getCurrentMatchObj();
+      if (curM) {
+        curM.p1 = leftF;
+        curM.p2 = rightF;
+      }
+
+      lastRenderedStageKey = { left: '', right: '' };
+      resetRound(false);
+      closeSetupModal();
+    }
+
+    /* ==========================================================================
+       9. WEBSOCKET BRIDGE FOR TIKTOK LIVE (TIKFINITY / INDOFINITY)
+       ========================================================================== */
+    function setWsStatus(connected) {
+      const dot = document.getElementById('wsDot');
+      const txt = document.getElementById('wsText');
+      const btn = document.getElementById('btnWsConnect');
+      if (connected) {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping';
+        txt.textContent = 'LIVE';
+        txt.className = 'text-emerald-400 font-bold';
+        btn.textContent = 'Putuskan';
+        btn.classList.replace('bg-emerald-600', 'bg-rose-600');
+      } else {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+        txt.textContent = 'OFF';
+        txt.className = 'text-slate-400';
+        btn.textContent = 'Hubungkan';
+        btn.classList.replace('bg-rose-600', 'bg-emerald-600');
+      }
+    }
+
+    let userRequestedWsDisconnect = false;
+
+    function toggleWebSocket() {
+      clearTimeout(state.wsReconnectTimer);
+      if (state.ws && (state.ws.readyState === WebSocket.OPEN || state.ws.readyState === WebSocket.CONNECTING)) {
+        userRequestedWsDisconnect = true;
+        state.ws.close();
+        return;
+      }
+      userRequestedWsDisconnect = false;
+      connectWebSocket();
+    }
+
+    function connectWebSocket() {
+      const url = document.getElementById('wsUrlInput').value.trim();
+      if (!url) return;
+      try {
+        state.ws = new WebSocket(url);
+        state.ws.onopen = () => {
+          setWsStatus(true);
+          document.getElementById('liveActionFeed').innerHTML = `<span class="text-emerald-400 font-bold">🟢 Terhubung ke TikTok Live (${url})!</span>`;
+        };
+        state.ws.onclose = () => {
+          setWsStatus(false);
+          const autoRec = document.getElementById('chkAutoReconnectWs');
+          if (!userRequestedWsDisconnect && autoRec && autoRec.checked) {
+            clearTimeout(state.wsReconnectTimer);
+            state.wsReconnectTimer = setTimeout(connectWebSocket, 4000);
+          }
+        };
+        state.ws.onerror = () => setWsStatus(false);
+        state.ws.onmessage = (event) => {
+          try {
+            const packet = JSON.parse(event.data);
+            handleTikTokEvent(packet);
+          } catch (err) {}
+        };
+      } catch (e) {
+        setWsStatus(false);
+      }
+    }
+
+    function handleTikTokEvent(packet) {
+      const ev = packet.event || packet.type;
+      const data = packet.data || packet;
+      const user = data.uniqueId || data.nickname || (data.user && (data.user.uniqueId || data.user.nickname)) || 'Penonton';
+      const avatarUrl = data.profilePictureUrl || data.avatarUrl || (data.user && data.user.profilePictureUrl) || null;
+      if (avatarUrl) state.viewerAvatarMemory[user] = avatarUrl;
+
+      if (ev === 'chat' && data.comment) {
+        const msg = data.comment.toLowerCase();
+        const hitLeft = config.left.keywords.some(k => msg.includes(k));
+        const hitRight = config.right.keywords.some(k => msg.includes(k));
+        if (hitLeft && !hitRight) {
+          executeAttack('left', config.tapDmg, '👊 Komen', 'tap', 0, user, false, avatarUrl);
+        } else if (hitRight && !hitLeft) {
+          executeAttack('right', config.tapDmg, '👊 Komen', 'tap', 0, user, false, avatarUrl);
+        }
+      } else if (ev === 'gift') {
+        if (data.giftType === 1 && !data.repeatEnd) return;
+        const giftName = (data.giftName || '').toLowerCase();
+        const repeat = Math.max(1, parseInt(data.repeatCount, 10) || 1);
+        const coins = parseInt(data.diamondCount, 10) || 1;
+
+        const isMega = config.megaGifts.some(m => giftName.includes(m)) || coins >= 99;
+        if (isMega) {
+          const preferredSide = state.viewerSideMemory[user] || (Math.random() < 0.5 ? 'left' : 'right');
+          executeAttack(preferredSide, config.megaDmg * repeat, `👑 ${data.giftName || 'Ultimate Gift'} x${repeat}`, 'mega', 2, user, true, avatarUrl);
+          return;
+        }
+
+        const leftMatchIdx = config.left.gifts.findIndex(g => g.matches.some(m => giftName.includes(m)));
+        if (leftMatchIdx !== -1) {
+          const g = config.left.gifts[leftMatchIdx];
+          executeAttack('left', g.dmg * repeat, `${g.icon} ${data.giftName || g.label} x${repeat}`, g.stageUp > 0 ? 'evolve' : 'tier' + (leftMatchIdx + 1), g.stageUp * repeat, user, false, avatarUrl);
+          return;
+        }
+
+        const rightMatchIdx = config.right.gifts.findIndex(g => g.matches.some(m => giftName.includes(m)));
+        if (rightMatchIdx !== -1) {
+          const g = config.right.gifts[rightMatchIdx];
+          executeAttack('right', g.dmg * repeat, `${g.icon} ${data.giftName || g.label} x${repeat}`, g.stageUp > 0 ? 'evolve' : 'tier' + (rightMatchIdx + 1), g.stageUp * repeat, user, false, avatarUrl);
+          return;
+        }
+
+        const fallbackSide = state.viewerSideMemory[user] || (Math.random() < 0.5 ? 'left' : 'right');
+        const fallbackDmg = Math.max(25, coins * 15) * repeat;
+        const stageBump = coins >= 20 ? 1 : 0;
+        executeAttack(fallbackSide, fallbackDmg, `🎁 ${data.giftName || 'Gift'} x${repeat}`, stageBump > 0 ? 'evolve' : 'tier1', stageBump, user, false, avatarUrl);
+      } else if (ev === 'like') {
+        const side = state.viewerSideMemory[user] || (Math.random() < 0.5 ? 'left' : 'right');
+        executeAttack(side, config.tapDmg, '❤️ Tap Layar', 'tap', 0, user, false, avatarUrl);
+      } else if (ev === 'follow' || ev === 'share') {
+        const side = state.viewerSideMemory[user] || (Math.random() < 0.5 ? 'left' : 'right');
+        const lbl = ev === 'follow' ? '➕ Follow' : '🔁 Share Live';
+        executeAttack(side, Math.round(config.tapDmg * 1.5), lbl, 'tier1', 0, user, false, avatarUrl);
+      }
+    }
+
+    /* ==========================================================================
+       10. KEYBOARD SHORTCUTS & SAFE INITIALIZATION
+       ========================================================================== */
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key.toLowerCase() === 's') {
+        const modal = document.getElementById('setupModal');
+        modal.classList.contains('hidden') ? openSetupModal() : closeSetupModal();
+      } else if (e.key.toLowerCase() === 't') {
+        toggleSimPanel();
+      } else if (e.key.toLowerCase() === 'b') {
+        const modal = document.getElementById('bracketModal');
+        modal.classList.contains('hidden') ? openBracketModal() : closeBracketModal();
+      }
+    });
+
+    function initBattleArena() {
+      try {
+        applyArenaBackground(0);
+        buildNew36Tournament();
+        startContinuousSkirmishLoop();
+      } catch (err) {
+        console.error('Arena Init Error:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initBattleArena);
+    } else {
+      initBattleArena();
+    }
+  </script>
+</body>
+</html>
